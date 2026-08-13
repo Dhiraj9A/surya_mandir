@@ -1,0 +1,1615 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | Surya Mandir Gulabjhari</title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background: #fff3dc;
+
+            font-family: Arial, sans-serif;
+
+            color: #6f2d05;
+
+        }
+
+
+        /* =====================================================
+           TOP NAVIGATION
+        ===================================================== */
+
+        .top-navigation {
+
+             background: #8b2e00;
+
+            min-height: 75px;
+
+            padding: 12px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            color: white;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,.20);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+
+        .brand-icon {
+
+            font-size: 32px;
+
+            line-height: 1;
+
+        }
+
+
+        .brand-title {
+
+            color: #ffcf35;
+
+            font-size: 31px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.2px;
+
+        }
+
+
+        .dashboard-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: #ff970d;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 14px 28px;
+
+            border-radius: 35px;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+
+        }
+
+
+        .dashboard-button:hover {
+
+            background: #ffad35;
+
+            color: white;
+
+            transform: translateY(-1px);
+
+        }
+
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-container {
+
+            padding: 48px 56px 35px;
+
+            min-height: calc(100vh - 98px);
+
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 32px;
+
+        }
+
+
+        .page-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 17px;
+
+        }
+
+
+        .page-heading-icon {
+
+            font-size: 38px;
+
+        }
+
+
+        .page-title {
+
+            margin: 0;
+
+            font-size: 36px;
+
+            font-weight: 700;
+
+            color: #8d3408;
+
+        }
+
+
+        .page-subtitle {
+
+            margin-top: 7px;
+
+            color: #936d56;
+
+            font-size: 14px;
+
+        }
+
+
+
+        /* =====================================================
+           ADD USER BUTTON
+        ===================================================== */
+
+        .add-user-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            background: #963500;
+
+            color: white;
+
+            border: none;
+
+            padding: 14px 25px;
+
+            border-radius: 30px;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            transition: 0.2s;
+
+        }
+
+
+        .add-user-button:hover {
+
+            background: #7e2c00;
+
+            color: white;
+
+        }
+
+
+
+        /* =====================================================
+           STATISTICS
+        ===================================================== */
+
+        .statistics-row {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            min-height: 135px;
+
+            box-shadow:
+                0 7px 25px rgba(117, 58, 12, 0.10);
+
+            border: 1px solid rgba(150, 53, 0, 0.05);
+
+        }
+
+
+        .stat-card-content {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+        }
+
+
+        .stat-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #fff0d0;
+
+            color: #a34308;
+
+            font-size: 23px;
+
+        }
+
+
+        .stat-number {
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+            color: #7c2f06;
+
+            line-height: 1.2;
+
+        }
+
+
+        .stat-label {
+
+            margin-top: 5px;
+
+            color: #8c796c;
+
+            font-size: 14px;
+
+        }
+
+
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 30px rgba(117, 58, 12, 0.12);
+
+        }
+
+
+        .table-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 22px 25px;
+
+            border-bottom: 1px solid #f0e5d7;
+
+        }
+
+
+        .table-title {
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #8d3408;
+
+        }
+
+
+        .search-wrapper {
+
+            position: relative;
+
+            width: 280px;
+
+        }
+
+
+        .search-wrapper i {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #a98770;
+
+        }
+
+
+        .search-input {
+
+            width: 100%;
+
+            height: 42px;
+
+            border: 1px solid #e4d5c5;
+
+            border-radius: 22px;
+
+            padding: 0 15px 0 40px;
+
+            outline: none;
+
+            font-size: 14px;
+
+        }
+
+
+        .search-input:focus {
+
+            border-color: #c66b28;
+
+            box-shadow:
+                0 0 0 3px rgba(198, 107, 40, 0.10);
+
+        }
+
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .users-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin: 0;
+
+        }
+
+
+        .users-table thead {
+
+            background: #fff0d5;
+
+        }
+
+
+        .users-table th {
+
+            padding: 17px 20px;
+
+            color: #913708;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            text-align: left;
+
+            white-space: nowrap;
+
+        }
+
+
+        .users-table td {
+
+            padding: 18px 20px;
+
+            border-bottom: 1px solid #f0ece8;
+
+            color: #666;
+
+            font-size: 14px;
+
+            vertical-align: middle;
+
+        }
+
+
+        .users-table tbody tr:hover {
+
+            background: #fffaf4;
+
+        }
+
+
+        .users-table tbody tr:last-child td {
+
+            border-bottom: none;
+
+        }
+
+
+
+        /* =====================================================
+           USER
+        ===================================================== */
+
+        .user-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            min-width: 190px;
+
+        }
+
+
+        .user-avatar {
+
+            width: 48px;
+
+            height: 48px;
+
+            min-width: 48px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background: #fff0d5;
+
+            color: #a34408;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+
+        }
+
+
+        .user-name {
+
+            font-weight: 700;
+
+            color: #7c2f06;
+
+            font-size: 15px;
+
+        }
+
+
+        .user-real-name {
+
+            color: #927d6c;
+
+            font-size: 12px;
+
+            margin-top: 3px;
+
+        }
+
+
+
+        /* =====================================================
+           ROLE BADGES
+        ===================================================== */
+
+        .role-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        .role-admin {
+
+            background: #fff0d0;
+
+            color: #a15d00;
+
+        }
+
+
+        .role-user {
+
+            background: #e6f7eb;
+
+            color: #20853c;
+
+        }
+
+
+
+        /* =====================================================
+           ROLE CHANGE
+        ===================================================== */
+
+        .role-form {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+        }
+
+
+        .role-select {
+
+            width: 105px;
+
+            height: 36px;
+
+            border: 1px solid #ded2c5;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            color: #555;
+
+            padding: 0 8px;
+
+        }
+
+
+        .change-role-button {
+
+            width: 36px;
+
+            height: 36px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #963500;
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .change-role-button:hover {
+
+            background: #712700;
+
+        }
+
+
+        .self-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: #f1f1f1;
+
+            color: #777;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+        }
+
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ===================================================== */
+
+        .action-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .action-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            min-width: 86px;
+
+            padding: 9px 13px;
+
+            border: none;
+
+            border-radius: 22px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .update-button {
+
+            background: #1976d2;
+
+        }
+
+
+        .update-button:hover {
+
+            background: #125ca5;
+
+            color: white;
+
+        }
+
+
+        .delete-button {
+
+            background: #dc3030;
+
+        }
+
+
+        .delete-button:hover {
+
+            background: #b51f1f;
+
+            color: white;
+
+        }
+
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-row {
+
+            text-align: center;
+
+            padding: 55px !important;
+
+            color: #999 !important;
+
+        }
+
+
+        .empty-row i {
+
+            font-size: 45px;
+
+            color: #d8c8b8;
+
+            margin-bottom: 12px;
+
+        }
+
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 1000px) {
+
+            .top-navigation {
+
+                padding: 0 30px;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 24px;
+
+            }
+
+
+            .page-container {
+
+                padding: 30px 25px;
+
+            }
+
+        }
+
+
+        @media(max-width: 768px) {
+
+            .top-navigation {
+
+                height: auto;
+
+                min-height: 80px;
+
+                padding: 15px 18px;
+
+                gap: 15px;
+
+            }
+
+
+            .brand {
+
+                gap: 9px;
+
+            }
+
+
+            .brand-icon {
+
+                font-size: 24px;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 18px;
+
+            }
+
+
+            .dashboard-button {
+
+                padding: 10px 15px;
+
+                font-size: 14px;
+
+            }
+
+
+            .page-container {
+
+                padding: 25px 15px;
+
+            }
+
+
+            .page-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 18px;
+
+            }
+
+
+            .page-title {
+
+                font-size: 28px;
+
+            }
+
+
+            .page-heading-icon {
+
+                font-size: 30px;
+
+            }
+
+
+            .add-user-button {
+
+                width: 100%;
+
+                justify-content: center;
+
+            }
+
+
+            .table-top {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 15px;
+
+            }
+
+
+            .search-wrapper {
+
+                width: 100%;
+
+            }
+
+
+            .table-responsive {
+
+                overflow-x: auto;
+
+            }
+
+
+            .users-table {
+
+                min-width: 1050px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+<header class="top-navigation">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛕
+        </div>
+
+        <div class="brand-title">
+            Surya Mandir Gulabjhari
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD BUTTON -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="dashboard-button"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+    </a>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<main class="page-container">
+
+
+    <!-- =================================================
+         PAGE HEADER
+    ================================================== -->
+
+    <div class="page-header">
+
+
+        <div class="page-heading">
+
+
+            <div class="page-heading-icon">
+                📰
+            </div>
+
+
+            <div>
+
+                <h1 class="page-title">
+                    User Management
+                </h1>
+
+
+                <div class="page-subtitle">
+                    Manage website users, roles and account access
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+    <div class="row g-4 statistics-row">
+
+
+        <!-- TOTAL -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-card-content">
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-number">
+                            {{ total_users }}
+                        </div>
+
+                        <div class="stat-label">
+                            Total Users
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ADMINS -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-card-content">
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-number">
+                            {{ admin_count }}
+                        </div>
+
+                        <div class="stat-label">
+                            Administrators
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NORMAL USERS -->
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <div class="stat-card-content">
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="stat-number">
+                            {{ normal_user_count }}
+                        </div>
+
+                        <div class="stat-label">
+                            Normal Users
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         USER TABLE
+    ================================================== -->
+
+    <div class="table-card">
+
+
+        <!-- TABLE HEADER -->
+
+        <div class="table-top">
+
+
+            <div class="table-title">
+
+                <i class="fa-solid fa-users"></i>
+
+                All Users
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-wrapper">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchUser"
+                    class="search-input"
+                    placeholder="Search user..."
+                >
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+
+            <table
+                class="users-table"
+                id="userTable"
+            >
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Phone
+                        </th>
+
+                        <th>
+                            Role
+                        </th>
+
+                        <th>
+                            Joined
+                        </th>
+
+                        <th>
+                            Change Role
+                        </th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% for user in users %}
+
+                    {% if user.is_superuser %}
+                        <span class="badge bg-danger">Super Admin</span>
+                    {% endif %}
+                    <tr>
+
+
+                        <!-- NUMBER -->
+
+                        <td>
+
+                            <strong>
+                                {{ forloop.counter }}
+                            </strong>
+
+                        </td>
+
+
+
+                        <!-- USER -->
+
+                        <td>
+
+
+                            <div class="user-info">
+
+
+                                {% if user.image %}
+
+
+                                    <img
+                                        src="{{ user.image.url }}"
+                                        class="user-avatar"
+                                        alt="User"
+                                    >
+
+
+                                {% else %}
+
+
+                                    <div class="user-avatar">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                    </div>
+
+
+                                {% endif %}
+
+
+                                <div>
+
+
+                                    <div class="user-name">
+
+                                        {{ user.username }}
+
+                                    </div>
+
+
+                                    {% if user.name %}
+
+                                        <div class="user-real-name">
+
+                                            {{ user.name }}
+
+                                        </div>
+
+                                    {% endif %}
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            {{ user.email|default:"-" }}
+
+                        </td>
+
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+                            {{ user.phone|default:"-" }}
+
+                        </td>
+
+
+
+                        <!-- ROLE -->
+
+                        <td>
+
+
+                            {% if user.role == "admin" %}
+
+
+                                <span class="role-badge role-admin">
+
+                                    <i class="fa-solid fa-shield-halved"></i>
+
+                                    Admin
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="role-badge role-user">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                    User
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+                            {{ user.date_joined|date:"d M Y" }}
+
+                        </td>
+
+
+
+                        <!-- CHANGE ROLE -->
+
+                        <td>
+
+
+                            {% if user.id == request.user.id %}
+
+
+                                <span class="self-badge">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                    Your Account
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'user_role_change' user.id %}"
+                                    class="role-form"
+                                >
+
+
+                                    {% csrf_token %}
+                                    {% if user.is_superuser %}
+                                        <p>Super Admin</p>
+                                    {% else %}
+                                        <select
+                                        name="role"
+                                        class="role-select"
+                                    >
+
+
+                                        <option
+                                            value="user"
+                                            {% if user.role == "user" %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            User
+                                        </option>
+
+
+                                        <option
+                                            value="admin"
+                                            {% if user.role == "admin" %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                            Admin
+                                        </option>
+
+
+                                    </select>
+                                    <button
+                                        type="submit"
+                                        class="change-role-button"
+                                        title="Update Role"
+                                    >
+
+                                        <i class="fa-solid fa-check"></i>
+
+                                    </button>
+                                    {% endif %}
+
+                                    
+
+
+                                    
+
+
+                                </form>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+                    </tr>
+
+
+                {% empty %}
+
+
+                    <tr>
+
+
+                        <td
+                            colspan="8"
+                            class="empty-row"
+                        >
+
+
+                            <i class="fa-solid fa-users-slash"></i>
+
+
+                            <div>
+                                No users found
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    /* ============================================
+       SEARCH USERS
+    ============================================ */
+
+    const searchInput =
+        document.getElementById("searchUser");
+
+
+    searchInput.addEventListener(
+        "keyup",
+        function () {
+
+
+            const searchValue =
+                this.value.toLowerCase();
+
+
+            const rows =
+                document.querySelectorAll(
+                    "#userTable tbody tr"
+                );
+
+
+            rows.forEach(function(row) {
+
+
+                const rowText =
+                    row.innerText.toLowerCase();
+
+
+                if (
+                    rowText.includes(searchValue)
+                ) {
+
+                    row.style.display = "";
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+
+            });
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

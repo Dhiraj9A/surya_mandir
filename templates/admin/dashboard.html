@@ -1,0 +1,1065 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Dashboard | Surya Mandir Gulabjhari
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background: #fff3dd;
+
+            color: #333;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =====================================
+           NAVBAR
+        ===================================== */
+
+        .dashboard-navbar {
+
+            background: #8b2e00;
+
+            min-height: 75px;
+
+            padding: 12px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            color: white;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,.20);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .brand img {
+
+            width: 50px;
+
+            height: 50px;
+
+            object-fit: contain;
+
+        }
+
+
+        .brand h2 {
+
+            margin: 0;
+
+            color: #FFD54F;
+
+            font-size: 23px;
+
+        }
+
+
+        .brand small {
+
+            display: block;
+
+            color: #fff;
+
+            font-size: 12px;
+
+            margin-top: 2px;
+
+        }
+
+
+        /* =====================================
+           RIGHT NAV
+        ===================================== */
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+
+        .user-name {
+
+            color: white;
+
+            font-size: 15px;
+
+        }
+
+
+        .logout-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #F57C00;
+
+            color: white;
+
+            padding: 10px 20px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+
+        .logout-btn:hover {
+
+            background: #ff9800;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================
+           DASHBOARD CONTAINER
+        ===================================== */
+
+        .dashboard-container {
+
+            max-width: 1250px;
+
+            width: 92%;
+
+            margin: 45px auto;
+
+        }
+
+
+        /* =====================================
+           WELCOME BOX
+        ===================================== */
+
+        .welcome-box {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.12);
+
+            margin-bottom: 35px;
+
+            border-left: 6px solid #F57C00;
+
+        }
+
+
+        .welcome-box h1 {
+
+            color: #8b2e00;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .welcome-box p {
+
+            color: #666;
+
+            line-height: 1.7;
+
+        }
+
+
+        .role-badge {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            background: #fff0d5;
+
+            color: #8b2e00;
+
+            padding: 7px 15px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================
+           SECTION TITLE
+        ===================================== */
+
+        .section-title {
+
+            color: #8b2e00;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* =====================================
+           DASHBOARD GRID
+        ===================================== */
+
+        .dashboard-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+
+        }
+
+
+        /* =====================================
+           DASHBOARD CARD
+        ===================================== */
+
+        .dashboard-card {
+
+            background: white;
+
+            padding: 28px 20px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.10);
+
+            transition: .3s;
+
+            border: 1px solid #f0dfc7;
+
+        }
+
+
+        .dashboard-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 12px 30px rgba(139,46,0,.18);
+
+        }
+
+
+        .dashboard-card .icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #fff3dd;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 35px;
+
+        }
+
+
+        .dashboard-card h3 {
+
+            color: #8b2e00;
+
+            margin-bottom: 8px;
+
+            font-size: 19px;
+
+        }
+
+
+        .dashboard-card p {
+
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================
+           CARD BUTTON
+        ===================================== */
+
+        .card-btn {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            text-decoration: none;
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 8px 18px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            transition: .3s;
+
+        }
+
+
+        .card-btn:hover {
+
+            background: #F57C00;
+
+        }
+
+
+        /* =====================================
+           QUICK ACTION
+        ===================================== */
+
+        .quick-section {
+
+            margin-top: 40px;
+
+        }
+
+
+        .quick-box {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.10);
+
+        }
+
+
+        .quick-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+        }
+
+
+        .quick-btn {
+
+            text-decoration: none;
+
+            background: #fff3dd;
+
+            color: #8b2e00;
+
+            border: 1px solid #f0d3a8;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-weight: 500;
+
+            transition: .3s;
+
+        }
+
+
+        .quick-btn:hover {
+
+            background: #F57C00;
+
+            color: white;
+
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .dashboard-footer {
+
+            margin-top: 50px;
+
+            background: #5c1c00;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px 15px;
+
+        }
+
+
+        .dashboard-footer h3 {
+
+            color: #FFD54F;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .dashboard-footer p {
+
+            margin: 5px;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media(max-width: 1100px) {
+
+            .dashboard-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media(max-width: 800px) {
+
+            .dashboard-navbar {
+
+                padding: 12px 4%;
+
+            }
+
+
+            .brand h2 {
+
+                font-size: 18px;
+
+            }
+
+
+            .brand img {
+
+                width: 42px;
+
+                height: 42px;
+
+            }
+
+
+            .user-name {
+
+                display: none;
+
+            }
+
+
+            .dashboard-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .welcome-box h1 {
+
+                font-size: 24px;
+
+            }
+
+        }
+
+
+        @media(max-width: 520px) {
+
+            .dashboard-navbar {
+
+                flex-direction: column;
+
+                gap: 12px;
+
+                text-align: center;
+
+            }
+
+
+            .nav-right {
+
+                width: 100%;
+
+                justify-content: center;
+
+            }
+
+
+            .dashboard-container {
+
+                width: 94%;
+
+                margin: 25px auto;
+
+            }
+
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .welcome-box {
+
+                padding: 22px;
+
+            }
+
+
+            .welcome-box h1 {
+
+                font-size: 21px;
+
+            }
+
+
+            .dashboard-card {
+
+                padding: 25px 15px;
+
+            }
+
+
+            .quick-buttons {
+
+                flex-direction: column;
+
+            }
+
+
+            .quick-btn {
+
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<header class="dashboard-navbar">
+
+
+    <div class="brand">
+
+        <img
+            src="{% static 'images/sun.png' %}"
+            alt="Surya Mandir">
+
+        <div>
+
+            <h2>
+                Surya Mandir Gulabjhari
+            </h2>
+
+            <small>
+                Admin Dashboard
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <span class="user-name">
+
+            👤 {{ request.user.username }}
+
+        </span>
+
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+</header>
+
+
+
+<!-- =====================================
+     MAIN
+===================================== -->
+
+<main class="dashboard-container">
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome-box">
+
+        <h1>
+
+            Welcome,
+            {{ request.user.full_name|default:request.user.username }}
+            👋
+
+        </h1>
+
+
+        <p>
+
+            Welcome to the Surya Mandir Gulabjhari
+            administration panel.
+
+            From here you can manage the Surya Mandir content.
+
+        </p>
+
+
+        <span class="role-badge">
+
+            Role:
+            {{ request.user.role|default:"Admin" }}
+
+        </span>
+
+    </section>
+
+
+    <!-- =====================================
+         MANAGEMENT
+    ====================================== -->
+
+    <h2 class="section-title">
+
+        SURYA MANDIR WEBSITE Management
+
+    </h2>
+
+
+    <section class="dashboard-grid">
+
+
+        <!-- USERS -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                👥
+            </div>
+
+            <h3>
+                Users
+            </h3>
+
+            <p>
+                Manage registered users
+                and their profiles.
+            </p>
+
+            <a
+                href="{% url "users_list" %}"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- GALLERY -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                🖼️
+            </div>
+
+            <h3>
+                Gallery
+            </h3>
+
+            <p>
+                Add and manage temple
+                photos and memories.
+            </p>
+
+            <a
+                href="{% url "gallery_list" %}"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- VIDEOS -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                🎥
+            </div>
+
+            <h3>
+                Videos
+            </h3>
+
+            <p>
+                Manage YouTube temple
+                videos.
+            </p>
+
+            <a
+                href="{% url "admin_videos" %}"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- NEWS -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                📰
+            </div>
+
+            <h3>
+                News
+            </h3>
+
+            <p>
+                Publish and manage
+                temple news.
+            </p>
+
+            <a
+                href="{% url "news_list" %}"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FESTIVALS -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                🎉
+            </div>
+
+            <h3>
+                Festivals
+            </h3>
+
+            <p>
+                Manage temple festivals
+                and events.
+            </p>
+
+            <a
+                href="#"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- PUJA -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                🪔
+            </div>
+
+            <h3>
+                Puja & Aarti
+            </h3>
+
+            <p>
+                Manage puja, aarti and
+                their timings.
+            </p>
+
+            <a
+                href="#"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- DONATION -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                💰
+            </div>
+
+            <h3>
+                Donation
+            </h3>
+
+            <p>
+                Manage donation details,
+                UPI and QR code.
+            </p>
+
+            <a
+                href="{% url "donation_list" %}"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="dashboard-card">
+
+            <div class="icon">
+                📞
+            </div>
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                Update temple contact
+                and Google Map details.
+            </p>
+
+            <a
+                href="#"
+                class="card-btn">
+
+                Manage
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         QUICK ACTIONS
+    ====================================== -->
+
+    <section class="quick-section">
+
+
+        <div class="quick-box">
+
+            <h2 class="section-title">
+
+                Quick Actions
+
+            </h2>
+
+
+            <div class="quick-buttons">
+
+
+                <a
+                    href="/"
+                    class="quick-btn">
+
+                    🏠 Visit Website
+
+                </a>
+
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="quick-btn">
+
+                    🚪 Logout
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+{% comment %} 
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="dashboard-footer">
+
+    <h3>
+        🛕 Surya Mandir Gulabjhari
+    </h3>
+
+    <p>
+        Faith • Service • Culture
+    </p>
+
+    <p>
+        © 2026 Surya Mandir Gulabjhari
+        | All Rights Reserved
+    </p>
+
+</footer>
+
+
+</body>
+
+</html> {% endcomment %}
+
+{% include "includes/footer.html" %}

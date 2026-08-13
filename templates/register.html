@@ -1,0 +1,724 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register | सूर्य मंदिर गुलाबझरी</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.70),
+                    rgba(0, 0, 0, 0.70)
+                ),
+                url("{% static 'images/background.png' %}");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px 15px;
+
+        }
+
+
+        .register-container {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            backdrop-filter: blur(15px);
+
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.20);
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.45);
+
+            color: white;
+
+        }
+
+
+        .logo-section {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .logo-section img {
+
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: contain;
+
+            filter: drop-shadow(0 0 15px gold);
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .logo-section h1 {
+
+            color: #FFD54F;
+
+            font-family: "Tiro Devanagari Hindi", serif;
+
+            font-size: 30px;
+
+        }
+
+
+        .logo-section p {
+
+            color: #fff;
+
+            margin-top: 5px;
+
+            font-size: 14px;
+
+        }
+
+
+        .form-title {
+
+            text-align: center;
+
+            font-size: 26px;
+
+            margin-bottom: 25px;
+
+            color: #FFD54F;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            color: #fff;
+
+        }
+
+
+        .form-control {
+
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border: 1px solid rgba(255,255,255,.30);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: rgba(255,255,255,.12);
+
+            color: white;
+
+            font-size: 15px;
+
+            font-family: 'Poppins', sans-serif;
+
+            transition: .3s;
+
+        }
+
+
+        .form-control:focus {
+
+            border-color: #FFD54F;
+
+            box-shadow: 0 0 10px rgba(255,213,79,.25);
+
+        }
+
+
+        .form-control::placeholder {
+
+            color: rgba(255,255,255,.65);
+
+        }
+
+
+        select.form-control {
+
+            color: white;
+
+        }
+
+
+        select.form-control option {
+
+            color: black;
+
+            background: white;
+
+        }
+
+
+        textarea.form-control {
+
+            resize: vertical;
+
+            min-height: 90px;
+
+        }
+
+
+        input[type="file"].form-control {
+
+            padding: 10px;
+
+        }
+
+
+        .helptext {
+
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 12px;
+
+            color: rgba(255,255,255,.65);
+
+        }
+
+
+        .errorlist {
+
+            list-style: none;
+
+            color: #ffb3b3;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .field-errors {
+
+            color: #ffb3b3;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .register-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #FFD54F,
+                #F57C00
+            );
+
+            color: #3b1800;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+            margin-top: 10px;
+
+        }
+
+
+        .register-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(255,152,0,.45);
+
+        }
+
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            font-size: 14px;
+
+        }
+
+
+        .login-link a {
+
+            color: #FFD54F;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        .back-home {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 12px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            opacity: .8;
+
+        }
+
+
+        .back-home:hover {
+
+            color: #FFD54F;
+
+        }
+
+
+        /* ===================================
+           RESPONSIVE
+        =================================== */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 15px;
+
+                align-items: flex-start;
+
+            }
+
+
+            .register-container {
+
+                margin-top: 20px;
+
+                padding: 25px 18px;
+
+                border-radius: 20px;
+
+            }
+
+
+            .logo-section img {
+
+                width: 80px;
+
+                height: 80px;
+
+            }
+
+
+            .logo-section h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .form-title {
+
+                font-size: 22px;
+
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .register-container {
+
+                padding: 20px 15px;
+
+            }
+
+
+            .logo-section h1 {
+
+                font-size: 21px;
+
+            }
+
+
+            .form-control {
+
+                padding: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-container">
+
+
+    <!-- LOGO -->
+
+    <div class="logo-section">
+
+        <img
+            src="{% static 'images/sun.png' %}"
+            alt="Surya Mandir"
+        >
+
+        <h1>
+            सूर्य मंदिर गुलाबझरी
+        </h1>
+
+        <p>
+            Faith • Service • Culture
+        </p>
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    <div class="form-title">
+
+        Create Your Account
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+
+        <!-- NON FIELD ERRORS -->
+
+        {% if form.non_field_errors %}
+
+            <div class="field-errors">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- USERNAME -->
+
+        <div class="form-group">
+
+            <label for="{{ form.username.id_for_label }}">
+                Username
+            </label>
+
+            {{ form.username }}
+
+            {% if form.username.errors %}
+
+                <div class="field-errors">
+                    {{ form.username.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label for="{{ form.full_name.id_for_label }}">
+                Full Name
+            </label>
+
+            {{ form.full_name }}
+
+            {% if form.full_name.errors %}
+
+                <div class="field-errors">
+                    {{ form.full_name.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="{{ form.email.id_for_label }}">
+                Email Address
+            </label>
+
+            {{ form.email }}
+
+            {% if form.email.errors %}
+
+                <div class="field-errors">
+                    {{ form.email.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="form-group">
+
+            <label for="{{ form.phone.id_for_label }}">
+                Phone Number
+            </label>
+
+            {{ form.phone }}
+
+            {% if form.phone.errors %}
+
+                <div class="field-errors">
+                    {{ form.phone.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div class="form-group">
+
+            <label for="{{ form.address.id_for_label }}">
+                Address
+            </label>
+
+            {{ form.address }}
+
+            {% if form.address.errors %}
+
+                <div class="field-errors">
+                    {{ form.address.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="form-group">
+
+            <label for="{{ form.profile_image.id_for_label }}">
+                Profile Image
+            </label>
+
+            {{ form.profile_image }}
+
+            {% if form.profile_image.errors %}
+
+                <div class="field-errors">
+                    {{ form.profile_image.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="{{ form.password1.id_for_label }}">
+                Password
+            </label>
+
+            {{ form.password1 }}
+
+            {% if form.password1.errors %}
+
+                <div class="field-errors">
+                    {{ form.password1.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="{{ form.password2.id_for_label }}">
+                Confirm Password
+            </label>
+
+            {{ form.password2 }}
+
+            {% if form.password2.errors %}
+
+                <div class="field-errors">
+                    {{ form.password2.errors }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button
+            type="submit"
+            class="register-btn"
+        >
+
+            Create Account
+
+        </button>
+
+    </form>
+
+
+    <!-- LOGIN -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="/login/">
+            Login
+        </a>
+
+    </div>
+
+
+    <!-- HOME -->
+
+    <a
+        href="/"
+        class="back-home"
+    >
+
+        ← Back to Home
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

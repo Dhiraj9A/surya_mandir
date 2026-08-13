@@ -1,0 +1,1344 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Videos Management | Surya Mandir Gulabjhari
+    </title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            background: #fff3dd;
+
+            color: #333;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 18px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,.15);
+
+        }
+
+
+        .navbar h2 {
+
+            color: #FFD54F;
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           BACK BUTTON
+        ===================================================== */
+
+        .back-btn {
+
+            text-decoration: none;
+
+            background: #F57C00;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #e66c00;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+
+        .top-bar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 30px;
+
+            gap: 20px;
+
+        }
+
+
+        .top-bar h1 {
+
+            color: #8b2e00;
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           ADD BUTTON
+        ===================================================== */
+
+        .add-btn {
+
+            text-decoration: none;
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+            display: inline-block;
+
+        }
+
+
+        .add-btn:hover {
+
+            background: #6f2400;
+
+            color: white;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================================
+           VIDEO GRID
+        ===================================================== */
+
+        .video-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+        }
+
+
+        /* =====================================================
+           VIDEO CARD
+        ===================================================== */
+
+        .video-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.12);
+
+            transition: .25s;
+
+        }
+
+
+        .video-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,.18);
+
+        }
+
+
+        /* =====================================================
+           THUMBNAIL CONTAINER
+        ===================================================== */
+
+        .thumbnail-container {
+
+            width: 100%;
+
+            height: 220px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eeeeee,
+                    #dddddd
+                );
+
+        }
+
+
+        /* =====================================================
+           THUMBNAIL LINK
+        ===================================================== */
+
+        .thumbnail-link {
+
+            display: block;
+
+            width: 100%;
+
+            height: 100%;
+
+            position: relative;
+
+            text-decoration: none;
+
+        }
+
+
+        /* =====================================================
+           THUMBNAIL IMAGE
+        ===================================================== */
+
+        .video-thumbnail {
+
+            width: 100%;
+
+            height: 220px;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: .3s;
+
+        }
+
+
+        .thumbnail-link:hover .video-thumbnail {
+
+            transform: scale(1.06);
+
+        }
+
+
+        /* =====================================================
+           PLAY OVERLAY
+        ===================================================== */
+
+        .play-overlay {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(139, 46, 0, .92);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 28px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,.35);
+
+            transition: .25s;
+
+        }
+
+
+        .thumbnail-link:hover .play-overlay {
+
+            transform:
+                translate(-50%, -50%)
+                scale(1.1);
+
+            background:
+                rgba(180, 55, 0, .96);
+
+        }
+
+
+        /* =====================================================
+           YOUTUBE BADGE
+        ===================================================== */
+
+        .youtube-badge {
+
+            position: absolute;
+
+            left: 12px;
+
+            bottom: 12px;
+
+            background: #ff0000;
+
+            color: white;
+
+            padding: 6px 10px;
+
+            border-radius: 6px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           NO THUMBNAIL
+        ===================================================== */
+
+        .no-thumbnail {
+
+            width: 100%;
+
+            height: 220px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eeeeee,
+                    #dddddd
+                );
+
+            color: #777;
+
+        }
+
+
+        .no-thumbnail-icon {
+
+            font-size: 58px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .no-thumbnail span {
+
+            font-size: 14px;
+
+            color: #777;
+
+        }
+
+
+        /* =====================================================
+           VIDEO CONTENT
+        ===================================================== */
+
+        .video-content {
+
+            padding: 20px;
+
+        }
+
+
+        .video-content h3 {
+
+            color: #8b2e00;
+
+            margin-bottom: 10px;
+
+            font-size: 20px;
+
+            line-height: 1.4;
+
+        }
+
+
+        .video-content p {
+
+            color: #666;
+
+            line-height: 1.6;
+
+            min-height: 45px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status {
+
+            display: inline-block;
+
+            padding: 6px 14px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-top: 10px;
+
+        }
+
+
+        .status-active {
+
+            background: #d9f2df;
+
+            color: #18752d;
+
+        }
+
+
+        .status-inactive {
+
+            background: #f8d7da;
+
+            color: #a51d2a;
+
+        }
+
+
+        /* =====================================================
+           VIDEO URL
+        ===================================================== */
+
+        .video-url {
+
+            display: block;
+
+            margin-top: 10px;
+
+            color: #777;
+
+            font-size: 13px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            text-decoration: none;
+
+        }
+
+
+        .video-url:hover {
+
+            color: #8b2e00;
+
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .actions {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 18px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .view-btn,
+        .edit-btn,
+        .delete-btn {
+
+            border: none;
+
+            text-decoration: none;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            display: inline-block;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+        }
+
+
+        /* =====================================================
+           VIEW
+        ===================================================== */
+
+        .view-btn {
+
+            background: #388e3c;
+
+        }
+
+
+        .view-btn:hover {
+
+            background: #2e7d32;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           EDIT
+        ===================================================== */
+
+        .edit-btn {
+
+            background: #1976d2;
+
+        }
+
+
+        .edit-btn:hover {
+
+            background: #125ca5;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           DELETE
+        ===================================================== */
+
+        .delete-btn {
+
+            background: #d32f2f;
+
+        }
+
+
+        .delete-btn:hover {
+
+            background: #b71c1c;
+
+        }
+
+
+        /* =====================================================
+           DELETE FORM
+        ===================================================== */
+
+        .delete-form {
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+        /* =====================================================
+           CREATED DATE
+        ===================================================== */
+
+        .created-date {
+
+            margin-top: 10px;
+
+            font-size: 12px;
+
+            color: #999;
+
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty {
+
+            background: white;
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.08);
+
+        }
+
+
+        .empty-icon {
+
+            font-size: 65px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .empty h2 {
+
+            color: #8b2e00;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .empty p {
+
+            color: #666;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .page-footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 50px;
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media(max-width: 1000px) {
+
+            .video-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 650px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+
+            }
+
+
+            .navbar h2 {
+
+                font-size: 21px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                margin: 25px auto;
+
+            }
+
+
+            .top-bar {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                text-align: center;
+
+            }
+
+
+            .top-bar h1 {
+
+                font-size: 25px;
+
+            }
+
+
+            .add-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+
+            .video-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .thumbnail-container {
+
+                height: 210px;
+
+            }
+
+
+            .video-thumbnail {
+
+                height: 210px;
+
+            }
+
+
+            .actions {
+
+                gap: 7px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media(max-width: 400px) {
+
+            .video-content {
+
+                padding: 16px;
+
+            }
+
+
+            .video-content h3 {
+
+                font-size: 18px;
+
+            }
+
+
+            .view-btn,
+            .edit-btn,
+            .delete-btn {
+
+                font-size: 13px;
+
+                padding: 7px 11px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="navbar">
+
+
+    <h2>
+
+        🛕 Surya Mandir Gulabjhari
+
+    </h2>
+
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back-btn">
+
+        ← Dashboard
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="container">
+
+
+    <!-- =================================================
+         TOP BAR
+    ================================================== -->
+
+    <div class="top-bar">
+
+
+        <h1>
+
+            🎥 Videos Management
+
+        </h1>
+
+
+        <a
+            href="{% url 'admin_video_add' %}"
+            class="add-btn">
+
+            + Add Video
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         VIDEO LIST
+    ================================================== -->
+
+    {% if videos %}
+
+
+        <div class="video-grid">
+
+
+            {% for video in videos %}
+
+
+                <div class="video-card">
+
+
+                    <!-- =====================================
+                         THUMBNAIL
+                    ====================================== -->
+
+                    <div class="thumbnail-container">
+
+
+                        {% if video.thumbnail %}
+
+
+                            <a
+                                href="{{ video.youtube_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="thumbnail-link">
+
+
+                                <img
+                                    src="{{ video.thumbnail.url }}"
+                                    alt="{{ video.title }}"
+                                    class="video-thumbnail"
+                                    loading="lazy">
+
+
+                                <div class="play-overlay">
+
+                                    ▶
+
+                                </div>
+
+
+                                <div class="youtube-badge">
+
+                                    YouTube
+
+                                </div>
+
+
+                            </a>
+
+
+                        {% elif video.youtube_thumbnail %}
+
+
+                            <a
+                                href="{{ video.youtube_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="thumbnail-link">
+
+
+                                <img
+                                    src="{{ video.youtube_thumbnail }}"
+                                    alt="{{ video.title }}"
+                                    class="video-thumbnail"
+                                    loading="lazy">
+
+
+                                <div class="play-overlay">
+
+                                    ▶
+
+                                </div>
+
+
+                                <div class="youtube-badge">
+
+                                    YouTube
+
+                                </div>
+
+
+                            </a>
+
+
+                        {% else %}
+
+
+                            <a
+                                href="{{ video.youtube_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="thumbnail-link">
+
+
+                                <div class="no-thumbnail">
+
+                                    <div class="no-thumbnail-icon">
+
+                                        🎥
+
+                                    </div>
+
+
+                                    <span>
+
+                                        Thumbnail उपलब्ध नहीं है
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="play-overlay">
+
+                                    ▶
+
+                                </div>
+
+
+                            </a>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- =====================================
+                         CONTENT
+                    ====================================== -->
+
+                    <div class="video-content">
+
+
+                        <h3>
+
+                            {{ video.title }}
+
+                        </h3>
+
+
+                        <p>
+
+
+                            {% if video.description %}
+
+
+                                {{ video.description|truncatechars:120 }}
+
+
+                            {% else %}
+
+
+                                सूर्य मंदिर गुलाबझरी
+                                से संबंधित धार्मिक वीडियो।
+
+
+                            {% endif %}
+
+
+                        </p>
+
+
+
+                        <!-- =================================
+                             STATUS
+                        ================================== -->
+
+                        {% if video.status %}
+
+
+                            <span
+                                class="status status-active">
+
+                                ● Active
+
+                            </span>
+
+
+                        {% else %}
+
+
+                            <span
+                                class="status status-inactive">
+
+                                ● Inactive
+
+                            </span>
+
+
+                        {% endif %}
+
+
+
+                        <!-- =================================
+                             YOUTUBE URL
+                        ================================== -->
+
+                        {% if video.youtube_url %}
+
+
+                            <a
+                                href="{{ video.youtube_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="video-url"
+                                title="{{ video.youtube_url }}">
+
+                                🔗 {{ video.youtube_url }}
+
+                            </a>
+
+
+                        {% endif %}
+
+
+
+                        <!-- =================================
+                             CREATED DATE
+                        ================================== -->
+
+                        {% if video.created_at %}
+
+
+                            <div class="created-date">
+
+                                📅
+                                Added:
+                                {{ video.created_at|date:"d M Y, h:i A" }}
+
+                            </div>
+
+
+                        {% endif %}
+
+
+
+                        <!-- =================================
+                             ACTIONS
+                        ================================== -->
+
+                        <div class="actions">
+
+
+                            <!-- VIEW -->
+
+                            {% if video.youtube_url %}
+
+
+                                <a
+                                    href="{{ video.youtube_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="view-btn">
+
+                                    ▶ View
+
+                                </a>
+
+
+                            {% endif %}
+
+
+
+                            <!-- EDIT -->
+
+                            <a
+                                href="{% url 'admin_video_edit' video.id %}"
+                                class="edit-btn">
+
+                                ✏ Edit
+
+                            </a>
+
+
+
+                            <!-- DELETE -->
+
+                            <form
+                                method="POST"
+                                action="{% url 'admin_video_delete' video.id %}"
+                                class="delete-form"
+                                onsubmit="return confirm('क्या आप इस video को delete करना चाहते हैं?');">
+
+
+                                {% csrf_token %}
+
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn">
+
+                                    🗑 Delete
+
+                                </button>
+
+
+                            </form>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             EMPTY
+        ================================================== -->
+
+        <div class="empty">
+
+
+            <div class="empty-icon">
+
+                🎥
+
+            </div>
+
+
+            <h2>
+
+                No Videos Found
+
+            </h2>
+
+
+            <p>
+
+                अभी तक कोई video add नहीं किया गया है।
+
+            </p>
+
+
+            <a
+                href="{% url 'admin_video_add' %}"
+                class="add-btn">
+
+                + Add Your First Video
+
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="page-footer">
+
+    © {% now "Y" %}
+    Surya Mandir Gulabjhari
+    • Videos Management
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Gallery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #fff3dd;
+
+        }
+
+        .navbar {
+
+            background: #8b2e00;
+
+            padding: 18px 5%;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+        .navbar h2 {
+
+            color: #FFD54F;
+
+        }
+
+        .back {
+
+            color: white;
+
+            text-decoration: none;
+
+            background: #F57C00;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+        }
+
+        .container {
+
+            max-width: 700px;
+
+            width: 92%;
+
+            margin: 45px auto;
+
+        }
+
+        .form-box {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.12);
+
+        }
+
+        h1 {
+
+            color: #8b2e00;
+
+            margin-bottom: 25px;
+
+        }
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            color: #8b2e00;
+
+        }
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+        }
+
+        input:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #F57C00;
+
+        }
+
+        .submit-btn {
+
+            border: none;
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 12px 25px;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+        }
+
+        .cancel-btn {
+
+            display: inline-block;
+
+            margin-left: 10px;
+
+            text-decoration: none;
+
+            color: #8b2e00;
+
+        }
+
+        .errorlist {
+
+            color: #d32f2f;
+
+            margin: 5px 0;
+
+            padding-left: 20px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <h2>
+        🛕 Surya Mandir Gulabjhari
+    </h2>
+
+    <a
+        href="{% url 'gallery_list' %}"
+        class="back">
+
+        ← Gallery
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <div class="form-box">
+
+        <h1>
+            Add Gallery Image
+        </h1>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            {{ form.non_field_errors }}
+
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {{ field.errors }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                Save Gallery
+
+            </button>
+
+
+            <a
+                href="{% url 'gallery_list' %}"
+                class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+
+        </form>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

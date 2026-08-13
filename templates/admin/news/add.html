@@ -1,0 +1,702 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add News | Surya Mandir Gulabjhari</title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            background: #fff3dd;
+
+            color: #333;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 18px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,.15);
+
+        }
+
+
+        .navbar h2 {
+
+            color: #FFD54F;
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           BACK BUTTON
+        ===================================================== */
+
+        .back-btn {
+
+            text-decoration: none;
+
+            background: #F57C00;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #e66c00;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 800px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* =====================================================
+           PAGE TITLE
+        ===================================================== */
+
+        .page-title {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .page-title h1 {
+
+            color: #8b2e00;
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+        }
+
+
+        .page-title p {
+
+            margin-top: 7px;
+
+            color: #777;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.10);
+
+        }
+
+
+        .card h2 {
+
+            color: #8b2e00;
+
+            margin-bottom: 25px;
+
+            font-size: 24px;
+
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-group {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 700;
+
+            color: #444;
+
+        }
+
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-family:
+                Arial,
+                "Noto Sans Devanagari",
+                sans-serif;
+
+            outline: none;
+
+            background: #fff;
+
+            transition: .2s;
+
+        }
+
+
+        input:focus,
+        textarea:focus {
+
+            border-color: #F57C00;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(245,124,0,.12);
+
+        }
+
+
+        textarea {
+
+            min-height: 180px;
+
+            resize: vertical;
+
+        }
+
+
+        input[type="file"] {
+
+            padding: 10px;
+
+            background: #fafafa;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =====================================================
+           DJANGO ERRORS
+        ===================================================== */
+
+        .errorlist {
+
+            list-style: none;
+
+            color: #dc3545;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+        }
+
+
+        .errorlist li {
+
+            margin-bottom: 3px;
+
+        }
+
+
+        /* =====================================================
+           HELP TEXT
+        ===================================================== */
+
+        .helptext {
+
+            display: block;
+
+            margin-top: 7px;
+
+            font-size: 12px;
+
+            color: #777;
+
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 28px;
+
+        }
+
+
+        .save-btn,
+        .cancel-btn {
+
+            padding: 12px 22px;
+
+            border: none;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 15px;
+
+            transition: .2s;
+
+        }
+
+
+        /* SAVE */
+
+        .save-btn {
+
+            background: #198754;
+
+            color: white;
+
+        }
+
+
+        .save-btn:hover {
+
+            background: #146c43;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* CANCEL */
+
+        .cancel-btn {
+
+            background: #6c757d;
+
+            color: white;
+
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #545b62;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .page-footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 40px;
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 650px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+
+            }
+
+
+            .navbar h2 {
+
+                font-size: 21px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                margin: 25px auto;
+
+            }
+
+
+            .page-title h1 {
+
+                font-size: 25px;
+
+            }
+
+
+            .card {
+
+                padding: 22px;
+
+            }
+
+
+            .buttons {
+
+                flex-direction: column;
+
+            }
+
+
+            .save-btn,
+            .cancel-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     ADMIN NAVIGATION
+===================================================== -->
+
+<div class="navbar">
+
+
+    <h2>
+
+        🛕 Surya Mandir Gulabjhari
+
+    </h2>
+
+
+    <a
+        href="{% url 'news_list' %}"
+        class="back-btn"
+    >
+
+        ← News List
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="container">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+
+            📰 Add News
+
+        </h1>
+
+        <p>
+
+            Surya Mandir Gulabjhari के लिए नई खबर जोड़ें
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FORM CARD
+    ================================================== -->
+
+    <div class="card">
+
+
+        <h2>
+
+            📰 Add New News
+
+        </h2>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            {{ form.non_field_errors }}
+
+
+
+            <!-- =================================================
+                 NEWS TITLE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.title.id_for_label }}"
+                >
+
+                    News Title
+
+                </label>
+
+
+                {{ form.title.errors }}
+
+                {{ form.title }}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NEWS CONTENT
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.content.id_for_label }}"
+                >
+
+                    News Content
+
+                </label>
+
+
+                {{ form.content.errors }}
+
+                {{ form.content }}
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NEWS IMAGE
+            ================================================== -->
+
+            <div class="form-group">
+
+                <label
+                    for="{{ form.image.id_for_label }}"
+                >
+
+                    News Image
+
+                </label>
+
+
+                {{ form.image.errors }}
+
+                {{ form.image }}
+
+
+                <span class="helptext">
+
+                    Optional. JPG, PNG आदि image upload कर सकते हैं।
+
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BUTTONS
+            ================================================== -->
+
+            <div class="buttons">
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+
+                    ✓ Save News
+
+                </button>
+
+
+                <a
+                    href="{% url 'news_list' %}"
+                    class="cancel-btn"
+                >
+
+                    Cancel
+
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="page-footer">
+
+    © {% now "Y" %}
+
+    Surya Mandir Gulabjhari
+
+    • Admin Panel
+
+</div>
+
+
+</body>
+
+</html>

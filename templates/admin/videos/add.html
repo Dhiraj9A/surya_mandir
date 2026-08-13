@@ -1,0 +1,1037 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Video | Admin Panel</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #fff3dd;
+
+            color: #333;
+
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            background: #8b2e00;
+
+            color: white;
+
+            padding: 18px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,.15);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .brand-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            background: #FFD54F;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #8b2e00;
+
+            font-size: 24px;
+
+        }
+
+
+        .brand-text h2 {
+
+            color: #FFD54F;
+
+            font-size: 22px;
+
+            margin: 0;
+
+            font-weight: 700;
+
+        }
+
+
+        .brand-text span {
+
+            display: block;
+
+            font-size: 13px;
+
+            color: #fff;
+
+            margin-top: 3px;
+
+        }
+
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .nav-btn {
+
+            text-decoration: none;
+
+            color: white;
+
+            background: #F57C00;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            transition: .2s;
+
+            font-weight: 600;
+
+        }
+
+
+        .nav-btn:hover {
+
+            background: #e66d00;
+
+            color: white;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        .dashboard-btn {
+
+            background: #FFD54F;
+
+            color: #8b2e00;
+
+        }
+
+
+        .dashboard-btn:hover {
+
+            background: #ffca28;
+
+            color: #8b2e00;
+
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container-main {
+
+            width: 92%;
+
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+        }
+
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+
+            background: white;
+
+            padding: 22px 25px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.10);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .page-header h1 {
+
+            color: #8b2e00;
+
+            font-size: 28px;
+
+            margin: 0;
+
+            font-weight: 700;
+
+        }
+
+
+        .page-header p {
+
+            margin-top: 6px;
+
+            color: #777;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-btn {
+
+            text-decoration: none;
+
+            background: #6c757d;
+
+            color: white;
+
+            padding: 11px 20px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: .2s;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #5c636a;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+
+            background: white;
+
+            padding: 32px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.10);
+
+        }
+
+
+        .form-section-title {
+
+            color: #8b2e00;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            margin-bottom: 25px;
+
+            padding-bottom: 12px;
+
+            border-bottom: 2px solid #ffe0b2;
+
+        }
+
+
+        .form-label {
+
+            font-weight: 600;
+
+            color: #444;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .form-control,
+        .form-select {
+
+            border-radius: 10px;
+
+            padding: 11px 14px;
+
+            border: 1px solid #ddd;
+
+        }
+
+
+        .form-control:focus,
+        .form-select:focus {
+
+            border-color: #F57C00;
+
+            box-shadow:
+                0 0 0 .2rem rgba(245,124,0,.15);
+
+        }
+
+
+        textarea.form-control {
+
+            resize: vertical;
+
+            min-height: 130px;
+
+        }
+
+
+        .help-text {
+
+            display: block;
+
+            margin-top: 6px;
+
+            color: #777;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+           THUMBNAIL
+        ========================= */
+
+        .thumbnail-box {
+
+            border: 2px dashed #ddd;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            background: #fffaf2;
+
+        }
+
+
+        .thumbnail-icon {
+
+            font-size: 38px;
+
+            color: #F57C00;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status-info {
+
+            background: #fff8e1;
+
+            border-left: 4px solid #F57C00;
+
+            padding: 12px 15px;
+
+            border-radius: 8px;
+
+            color: #666;
+
+            font-size: 13px;
+
+            margin-top: 10px;
+
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .form-actions {
+
+            margin-top: 30px;
+
+            padding-top: 22px;
+
+            border-top: 1px solid #eee;
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        .save-btn {
+
+            background: #8b2e00;
+
+            color: white;
+
+            border: none;
+
+            padding: 11px 24px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+        }
+
+
+        .save-btn:hover {
+
+            background: #6d2200;
+
+            color: white;
+
+        }
+
+
+        .cancel-btn {
+
+            text-decoration: none;
+
+            background: #6c757d;
+
+            color: white;
+
+            padding: 11px 24px;
+
+            border-radius: 25px;
+
+            font-weight: 600;
+
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #5c636a;
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            background: #8b2e00;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+            margin-top: 50px;
+
+        }
+
+
+        .footer strong {
+
+            color: #FFD54F;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 800px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                text-align: center;
+
+            }
+
+
+            .nav-actions {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+
+            .page-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+
+            .back-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .container-main {
+
+                width: 94%;
+
+                margin: 25px auto;
+
+            }
+
+
+            .form-card {
+
+                padding: 22px;
+
+            }
+
+
+            .page-header h1 {
+
+                font-size: 23px;
+
+            }
+
+
+            .brand-text h2 {
+
+                font-size: 19px;
+
+            }
+
+
+            .form-actions {
+
+                flex-direction: column;
+
+            }
+
+
+            .save-btn,
+            .cancel-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="bi bi-sun-fill"></i>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            <h2>
+                सूर्य मंदिर गुलाबझरी
+            </h2>
+
+            <span>
+                Admin Panel • गुलाबझरी, पलामू, झारखंड
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+        <a href="{% url 'dashboard' %}"
+           class="nav-btn dashboard-btn">
+
+            <i class="bi bi-speedometer2"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{% url 'admin_videos' %}"
+           class="nav-btn">
+
+            <i class="bi bi-camera-video"></i>
+
+            Videos
+
+        </a>
+
+
+        <a href="{% url 'gallery_list' %}"
+           class="nav-btn">
+
+            <i class="bi bi-images"></i>
+
+            Gallery
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container-main">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+
+                <i class="bi bi-camera-video"></i>
+
+                Add New Video
+
+            </h1>
+
+
+            <p>
+
+                मंदिर की वेबसाइट के लिए नया वीडियो जोड़ें।
+
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'admin_videos' %}"
+           class="back-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Videos
+
+        </a>
+
+    </div>
+
+
+
+    <!-- FORM -->
+
+    <div class="form-card">
+
+
+        <div class="form-section-title">
+
+            <i class="bi bi-pencil-square"></i>
+
+            Video Information
+
+        </div>
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- =========================
+                 TITLE
+            ========================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Video Title
+                    <span class="text-danger">*</span>
+
+                </label>
+
+
+                <input type="text"
+                       name="title"
+                       class="form-control"
+                       placeholder="जैसे - सूर्य मंदिर गुलाबझरी दर्शन"
+                       value="{{ request.POST.title }}"
+                       required>
+
+
+                <small class="help-text">
+
+                    वीडियो का स्पष्ट और छोटा नाम लिखें।
+
+                </small>
+
+            </div>
+
+
+
+            <!-- =========================
+                 YOUTUBE URL
+            ========================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    YouTube Video URL
+                    <span class="text-danger">*</span>
+
+                </label>
+
+
+                <input type="url"
+                       name="youtube_url"
+                       class="form-control"
+                       placeholder="https://www.youtube.com/watch?v=..."
+                       value="{{ request.POST.youtube_url }}"
+                       required>
+
+
+                <small class="help-text">
+
+                    YouTube वीडियो का पूरा URL डालें।
+
+                </small>
+
+
+                <div class="status-info">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    उदाहरण:
+                    https://www.youtube.com/watch?v=XXXXXXXXXXX
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 THUMBNAIL
+            ========================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Video Thumbnail
+
+                </label>
+
+
+                <div class="thumbnail-box">
+
+                    <div class="thumbnail-icon">
+
+                        <i class="bi bi-image"></i>
+
+                    </div>
+
+
+                    <input type="file"
+                           name="thumbnail"
+                           class="form-control"
+                           accept="image/jpeg,image/png,image/webp">
+
+
+                    <small class="help-text">
+
+                        JPG, PNG या WEBP image upload करें।
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 DESCRIPTION
+            ========================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Description
+
+                </label>
+
+
+                <textarea name="description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Video के बारे में जानकारी लिखें...">{{ request.POST.description }}</textarea>
+
+
+                <small class="help-text">
+
+                    वीडियो से संबंधित महत्वपूर्ण जानकारी यहाँ लिख सकते हैं।
+
+                </small>
+
+            </div>
+
+
+
+            <!-- =========================
+                 STATUS
+            ========================= -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Status
+
+                </label>
+
+
+                <select name="status"
+                        class="form-select">
+
+                    <option value="1"
+                        {% if request.POST.status != "0" %}
+                            selected
+                        {% endif %}>
+
+                        Active
+
+                    </option>
+
+
+                    <option value="0"
+                        {% if request.POST.status == "0" %}
+                            selected
+                        {% endif %}>
+
+                        Inactive
+
+                    </option>
+
+                </select>
+
+
+                <small class="help-text">
+
+                    Active वीडियो वेबसाइट पर दिखाई देगा।
+
+                </small>
+
+            </div>
+
+
+
+            <!-- =========================
+                 BUTTONS
+            ========================= -->
+
+            <div class="form-actions">
+
+
+                <button type="submit"
+                        class="save-btn">
+
+                    <i class="bi bi-save"></i>
+
+                    Save Video
+
+                </button>
+
+
+                <a href="{% url 'admin_videos' %}"
+                   class="cancel-btn">
+
+                    <i class="bi bi-x-circle"></i>
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div>
+
+        <strong>
+            🛕 सूर्य मंदिर गुलाबझरी
+        </strong>
+
+        <br>
+
+        <small>
+            आस्था, सेवा और संस्कार का पावन संगम
+        </small>
+
+    </div>
+
+
+    <div class="mt-2">
+
+        <small>
+
+            © 2026 Surya Mandir Gulabjhari.
+            All Rights Reserved.
+
+        </small>
+
+    </div>
+
+</footer>
+
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
+

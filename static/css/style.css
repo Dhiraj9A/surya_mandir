@@ -1,0 +1,1902 @@
+/* =========================================================
+   SURYA MANDIR GULABJHARI
+   COMPLETE RESPONSIVE STYLE
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:url("../images/background.png")
+    no-repeat
+    center center
+    fixed;
+
+    background-size:cover;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    color:#fff;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    min-height:75px;
+
+    padding:15px 60px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    z-index:9999;
+    /* z-index:100; */
+    opacity: 0.5;
+
+}
+
+
+/* =========================================================
+   NAV LOGO
+========================================================= */
+
+.nav-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+    
+
+}
+
+.nav-logo img{
+
+    width:55px;
+
+    height:auto;
+
+}
+
+.nav-logo span{
+
+    font-size:24px;
+
+    color:#FFD54F;
+
+    font-weight:bold;
+
+    white-space:nowrap;
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar nav{
+
+    display:block;
+
+}
+
+.navbar nav ul{
+
+    list-style:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+}
+
+.navbar nav ul li{
+
+    white-space:nowrap;
+
+}
+
+.navbar nav ul li a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.navbar nav ul li a:hover{
+
+    color:#FFD54F;
+
+}
+
+.navbar nav ul li a.active{
+
+    color:#FFD54F;
+
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
+
+.menu-toggle{
+
+    display:none;
+
+    width:45px;
+
+    height:42px;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.1);
+
+    color:#FFD54F;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================================================
+   CENTER SUN LOGO
+========================================================= */
+
+.logo{
+
+    position:fixed;
+
+    left:50%;
+
+    top:20px;
+
+    transform:translateX(-50%);
+
+    z-index:100;
+
+}
+
+.logo img{
+
+    width:170px;
+
+    height:auto;
+
+    filter:drop-shadow(0 0 20px gold);
+
+    animation:floatLogo 4s infinite ease-in-out;
+    
+ opacity:0.5;
+}
+
+
+/* =========================================================
+   LOGO ANIMATION
+========================================================= */
+
+@keyframes floatLogo{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+
+/* =========================================================
+   MAIN OVERLAY
+========================================================= */
+
+.overlay{
+
+    min-height:100vh;
+
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+}
+
+
+/* =========================================================
+   HOME CONTAINER
+========================================================= */
+
+.container{
+
+    position:relative;
+
+    max-width:1400px;
+
+    width:100%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:130px 60px 60px;
+
+    gap:40px;
+
+}
+
+
+/* =========================================================
+   LEFT SECTION
+========================================================= */
+
+.left{
+
+    width:45%;
+
+}
+
+.left h1{
+
+    font-size:72px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+    background:linear-gradient(
+        #ffd54f,
+        #ff9800
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+.left h3{
+
+    font-size:50px;
+
+    margin-top:20px;
+
+}
+
+.left p{
+
+    font-size:30px;
+
+    margin-top:15px;
+
+}
+
+.left span{
+
+    display:inline-block;
+
+    margin-top:35px;
+
+    padding:15px 35px;
+
+    border:2px solid gold;
+
+    border-radius:50px;
+
+    font-size:22px;
+
+}
+
+
+/* =========================================================
+   RIGHT SECTION
+========================================================= */
+
+.right{
+
+    width:45%;
+
+    text-align:right;
+
+}
+
+.right h4{
+
+    font-size:40px;
+
+}
+
+.right h1{
+
+    font-size:80px;
+
+    color:#FFC107;
+
+    margin-bottom:30px;
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button{
+
+    padding:18px 45px;
+
+    font-size:22px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    background:linear-gradient(
+        #FFD54F,
+        #F57C00
+    );
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 25px orange;
+
+}
+
+
+/* =========================================================
+   HOME BOTTOM CARDS
+========================================================= */
+
+.bottom{
+
+    max-width:1400px;
+
+    width:100%;
+
+    margin:0 auto 25px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    padding:0 20px;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    text-align:center;
+
+    padding:25px;
+
+    transition:.4s;
+
+    font-size:22px;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    background:#ff9800;
+
+}
+
+.card p{
+
+    margin-top:10px;
+
+}
+
+
+/* =========================================================
+   PAGE BANNER
+========================================================= */
+
+.page-banner{
+
+    height:320px;
+
+    background:
+
+    linear-gradient(
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.45)
+    ),
+
+    url("../images/temple.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-top:0;
+
+}
+
+
+.banner-overlay{
+
+    text-align:center;
+
+    color:white;
+
+    padding:20px;
+
+}
+
+.banner-overlay h1{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+}
+
+.banner-overlay p{
+
+    font-size:22px;
+
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+========================================================= */
+
+.about-page{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:60px auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:40px;
+
+    align-items:center;
+
+}
+
+
+.about-image{
+
+    width:100%;
+
+}
+
+.about-image img{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:15px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,.2);
+
+}
+
+
+.about-content{
+
+    color:#fff;
+
+}
+
+.about-content h2{
+
+    color:#FFD54F;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+}
+
+.about-content h4{
+
+    color:#ffb52e;
+
+    margin-bottom:20px;
+
+}
+
+.about-content p{
+
+    line-height:1.8;
+
+    margin-bottom:15px;
+
+    font-size:17px;
+
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.features{
+
+    padding:60px 5%;
+
+    background:#fff3dd;
+
+    text-align:center;
+
+}
+
+.features h2{
+
+    font-size:32px;
+
+    color:#9b3d00;
+
+    margin-bottom:35px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+}
+
+
+.feature-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+.feature-card{
+
+    background:white;
+
+    color:#333;
+
+    padding:30px 20px;
+
+    border-radius:15px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,.12);
+
+    transition:.3s;
+
+}
+
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(0,0,0,.2);
+
+}
+
+
+.icon{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+
+.feature-card h3{
+
+    color:#9b3d00;
+
+    margin-bottom:10px;
+
+}
+
+
+.feature-card p{
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   FOUNDER & TEAM
+========================================================= */
+
+.team-section{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:70px auto;
+
+    text-align:center;
+
+    overflow:hidden;
+
+}
+
+
+.team-section h2{
+
+    font-size:40px;
+
+    color:#FFD54F;
+
+    font-family:"Tiro Devanagari Hindi";
+
+    margin-bottom:40px;
+
+}
+
+
+/* =========================================================
+   TEAM SLIDER
+========================================================= */
+
+.team-slider{
+
+    width:100%;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+
+.team-track{
+
+    display:flex;
+
+    gap:25px;
+
+    width:max-content;
+
+    animation:
+        teamSlide 30s
+        linear infinite;
+
+}
+
+
+/* =========================================================
+   TEAM CARD
+========================================================= */
+
+.team-card{
+
+    width:280px;
+
+    flex:0 0 280px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:25px;
+
+    padding:30px 20px;
+
+    color:#fff;
+
+    transition:.4s;
+
+}
+
+
+.team-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#ff9800;
+
+    box-shadow:
+        0 0 25px orange;
+
+}
+
+
+.team-card img{
+
+    width:150px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid #FFD54F;
+
+    margin-bottom:15px;
+
+}
+
+
+.team-card h3{
+
+    color:#FFD54F;
+
+    font-size:24px;
+
+    margin:10px 0;
+
+}
+
+
+.team-card h4{
+
+    color:#fff;
+
+    font-size:19px;
+
+    margin:10px 0;
+
+}
+
+
+.team-card p{
+
+    font-size:16px;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   RIGHT TO LEFT TEAM SLIDE
+========================================================= */
+
+@keyframes teamSlide{
+
+    0%{
+
+        transform:translateX(100%);
+
+    }
+
+    100%{
+
+        transform:translateX(-100%);
+
+    }
+
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery-section{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:70px auto;
+
+    text-align:center;
+
+}
+
+
+.gallery-section h2{
+
+    color:#FFD54F;
+
+    font-size:40px;
+
+    margin-bottom:40px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+}
+
+
+.gallery-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+.gallery-card{
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.15);
+
+    padding:10px;
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    transition:.4s;
+
+}
+
+
+.gallery-card img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    transition:.5s;
+
+}
+
+
+.gallery-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#ff9800;
+
+}
+
+
+.gallery-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+/* =========================================================
+   NEWS
+========================================================= */
+
+.news-section{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:70px auto;
+
+    text-align:center;
+
+}
+
+
+.news-section h2{
+
+    color:#FFD54F;
+
+    font-size:40px;
+
+    margin-bottom:40px;
+
+    font-family:"Tiro Devanagari Hindi";
+
+}
+
+
+.news-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+.news-card{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:left;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    transition:.4s;
+
+}
+
+
+.news-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#ff9800;
+
+}
+
+
+.news-card .date{
+
+    color:#FFD54F;
+
+    font-size:18px;
+
+}
+
+
+.news-card h3{
+
+    margin:20px 0;
+
+    color:#fff;
+
+}
+
+
+.news-card p{
+
+    line-height:1.7;
+
+}
+
+
+.news-card a{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    color:#FFD54F;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+
+    background:#5c1c00;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px 10px;
+
+}
+
+
+.footer h3{
+
+    font-size:25px;
+
+    margin-bottom:10px;
+
+}
+
+
+.footer p{
+
+    margin:8px;
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1100px){
+
+    .navbar{
+
+        padding:12px 25px;
+
+    }
+
+    .navbar nav ul{
+
+        gap:18px;
+
+    }
+
+    .navbar nav ul li a{
+
+        font-size:15px;
+
+    }
+
+    .left h1{
+
+        font-size:60px;
+
+    }
+
+    .left h3{
+
+        font-size:42px;
+
+    }
+
+    .left p{
+
+        font-size:24px;
+
+    }
+
+    .right h4{
+
+        font-size:32px;
+
+    }
+
+    .right h1{
+
+        font-size:65px;
+
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / MOBILE NAV
+========================================================= */
+
+@media(max-width:992px){
+
+    .navbar{
+
+        min-height:70px;
+
+        padding:10px 20px;
+
+    }
+
+
+    .menu-toggle{
+
+        display:block;
+
+    }
+
+
+    .navbar nav{
+
+        position:absolute;
+
+        top:70px;
+
+        left:0;
+
+        width:100%;
+
+        max-height:0;
+
+        overflow:hidden;
+
+        background:rgba(0,0,0,.92);
+
+        backdrop-filter:blur(12px);
+
+        -webkit-backdrop-filter:blur(12px);
+
+        transition:
+            max-height .4s ease;
+
+    }
+
+
+    .navbar nav.open{
+
+        max-height:600px;
+
+        overflow-y:auto;
+
+    }
+
+
+    .navbar nav ul{
+
+        flex-direction:column;
+
+        gap:0;
+
+        padding:10px 20px 20px;
+
+    }
+
+
+    .navbar nav ul li{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+
+    .navbar nav ul li a{
+
+        display:block;
+
+        padding:13px;
+
+        font-size:17px;
+
+    }
+
+
+    /* HOME */
+
+    .container{
+
+        flex-direction:column;
+
+        padding:
+            150px
+            20px
+            40px;
+
+        text-align:center;
+
+    }
+
+
+    .left,
+    .right{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+
+    .left h1{
+
+        font-size:52px;
+
+    }
+
+
+    .left h3{
+
+        font-size:36px;
+
+    }
+
+
+    .left p{
+
+        font-size:22px;
+
+    }
+
+
+    .left span{
+
+        font-size:17px;
+
+        padding:
+            12px
+            20px;
+
+    }
+
+
+    .right h4{
+
+        font-size:30px;
+
+    }
+
+
+    .right h1{
+
+        font-size:58px;
+
+    }
+
+
+    /* CENTER LOGO */
+
+    .logo{
+
+        position:absolute;
+
+        left:50%;
+
+        top:85px;
+
+        transform:translateX(-50%);
+
+    }
+
+
+    .logo img{
+
+        width:120px;
+
+    }
+
+
+    /* CARDS */
+
+    .bottom{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        padding:20px;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-page{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* FEATURES */
+
+    .feature-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    /* GALLERY */
+
+    .gallery-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    /* NEWS */
+
+    .news-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+
+    .banner-overlay h1{
+
+        font-size:34px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    .navbar{
+
+        min-height:65px;
+
+        padding:8px 15px;
+
+    }
+
+
+    .nav-logo{
+
+        gap:7px;
+
+    }
+
+
+    .nav-logo img{
+
+        width:43px;
+
+    }
+
+
+    .nav-logo span{
+
+        font-size:18px;
+
+    }
+
+
+    .navbar nav{
+
+        top:65px;
+
+    }
+
+
+    /* LOGO */
+
+    .logo{
+
+        top:78px;
+
+    }
+
+
+    .logo img{
+
+        width:105px;
+
+    }
+
+
+    /* HOME */
+
+    .container{
+
+        padding:
+            150px
+            15px
+            30px;
+
+    }
+
+
+    .left h1{
+
+        font-size:42px;
+
+    }
+
+
+    .left h3{
+
+        font-size:30px;
+
+        margin-top:10px;
+
+    }
+
+
+    .left p{
+
+        font-size:18px;
+
+    }
+
+
+    .left span{
+
+        font-size:15px;
+
+        padding:
+            10px
+            15px;
+
+        margin-top:20px;
+
+    }
+
+
+    .right{
+
+        margin-top:20px;
+
+    }
+
+
+    .right h4{
+
+        font-size:24px;
+
+    }
+
+
+    .right h1{
+
+        font-size:45px;
+
+        margin-bottom:20px;
+
+    }
+
+
+    button{
+
+        padding:
+            13px
+            25px;
+
+        font-size:17px;
+
+    }
+
+
+    /* BOTTOM CARDS */
+
+    .bottom{
+
+        grid-template-columns:1fr;
+
+        padding:
+            15px;
+
+        gap:15px;
+
+    }
+
+
+    .card{
+
+        font-size:18px;
+
+        padding:20px;
+
+    }
+
+
+    /* BANNER */
+
+    .page-banner{
+
+        height:260px;
+
+    }
+
+
+    .banner-overlay h1{
+
+        font-size:29px;
+
+    }
+
+
+    .banner-overlay p{
+
+        font-size:18px;
+
+    }
+
+
+    /* ABOUT */
+
+    .about-page{
+
+        width:92%;
+
+        margin:40px auto;
+
+        gap:25px;
+
+    }
+
+
+    .about-content h2{
+
+        font-size:27px;
+
+    }
+
+
+    .about-content p{
+
+        font-size:15px;
+
+        line-height:1.8;
+
+    }
+
+
+    /* FEATURES */
+
+    .features{
+
+        padding:
+            40px
+            15px;
+
+    }
+
+
+    .features h2{
+
+        font-size:27px;
+
+    }
+
+
+    .feature-grid{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+
+    .feature-card{
+
+        padding:25px 18px;
+
+    }
+
+
+    /* TEAM */
+
+    .team-section{
+
+        width:94%;
+
+        margin:50px auto;
+
+    }
+
+
+    .team-section h2{
+
+        font-size:29px;
+
+        margin-bottom:25px;
+
+    }
+
+
+    .team-track{
+
+        gap:15px;
+
+        animation-duration:24s;
+
+    }
+
+
+    .team-card{
+
+        width:250px;
+
+        flex:0 0 250px;
+
+        padding:25px 15px;
+
+    }
+
+
+    .team-card img{
+
+        width:120px;
+
+        height:120px;
+
+    }
+
+
+    .team-card h3{
+
+        font-size:21px;
+
+    }
+
+
+    .team-card h4{
+
+        font-size:17px;
+
+    }
+
+
+    .team-card p{
+
+        font-size:14px;
+
+    }
+
+
+    /* GALLERY */
+
+    .gallery-section{
+
+        width:92%;
+
+        margin:45px auto;
+
+    }
+
+
+    .gallery-section h2{
+
+        font-size:30px;
+
+    }
+
+
+    .gallery-grid{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+
+    .gallery-card img{
+
+        height:250px;
+
+    }
+
+
+    /* NEWS */
+
+    .news-section{
+
+        width:92%;
+
+        margin:45px auto;
+
+    }
+
+
+    .news-section h2{
+
+        font-size:30px;
+
+    }
+
+
+    .news-grid{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+
+    .news-card{
+
+        padding:22px;
+
+    }
+
+
+    /* FOOTER */
+
+    .footer{
+
+        padding:
+            25px
+            10px;
+
+    }
+
+
+    .footer h3{
+
+        font-size:21px;
+
+    }
+
+
+    .footer p{
+
+        font-size:14px;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media(max-width:380px){
+
+    .nav-logo span{
+
+        font-size:16px;
+
+    }
+
+
+    .menu-toggle{
+
+        width:40px;
+
+        height:38px;
+
+        font-size:21px;
+
+    }
+
+
+    .left h1{
+
+        font-size:36px;
+
+    }
+
+
+    .left h3{
+
+        font-size:27px;
+
+    }
+
+
+    .right h1{
+
+        font-size:40px;
+
+    }
+
+
+    .logo img{
+
+        width:95px;
+
+    }
+
+
+    .team-card{
+
+        width:230px;
+
+        flex:0 0 230px;
+
+    }
+
+}
+

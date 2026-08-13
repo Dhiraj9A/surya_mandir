@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>सूर्य मंदिर गुलाबझरी</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Tiro+Devanagari+Hindi&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+{% block contant %}
+{% include "includes/navbar.html" %}
+
+{% endblock contant %}
+
+
+<!-- ==========================
+        JAVASCRIPT
+=========================== -->
+
+<script src="{% static 'js/script.js' %}"></script>
+
+
+</body>
+
+</html>

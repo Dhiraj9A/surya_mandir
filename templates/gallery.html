@@ -1,0 +1,1281 @@
+{% load static %}
+{% include 'base.html' %}
+
+{% block contant %}
+
+
+<!-- =====================================================
+     CSS
+===================================================== -->
+
+<style>
+
+
+/* =====================================================
+   GALLERY
+===================================================== */
+
+.gallery-section {
+
+    width: 100%;
+
+    padding: 55px 5% 65px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+.gallery-section h2 {
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.gallery-subtitle {
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 16px;
+
+    margin-bottom: 35px;
+
+}
+
+
+.gallery-grid {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.gallery-card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.12);
+
+    transition: .3s;
+
+}
+
+
+.gallery-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.18);
+
+}
+
+
+.gallery-card img {
+
+    width: 100%;
+
+    height: 240px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+.gallery-card-content {
+
+    padding: 18px;
+
+}
+
+
+.gallery-card-content h3 {
+
+    color: #8b2e00;
+
+    font-size: 19px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.gallery-card-content p {
+
+    color: #666;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+}
+
+
+.no-gallery {
+
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    padding: 60px 30px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.96);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.10);
+
+}
+
+
+.no-gallery-icon {
+
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.no-gallery h3 {
+
+    color: #8b2e00;
+
+    margin-bottom: 10px;
+
+}
+
+
+.no-gallery p {
+
+    color: #666;
+
+}
+
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.section-divider {
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #8b2e00;
+
+}
+
+
+.section-divider::before,
+.section-divider::after {
+
+    content: "";
+
+    height: 1px;
+
+    background: rgba(139,46,0,.2);
+
+    flex: 1;
+
+}
+
+
+.section-divider span {
+
+    font-size: 25px;
+
+}
+
+
+
+/* =====================================================
+   VIDEOS PAGE
+===================================================== */
+
+.videos-page {
+
+    width: 100%;
+
+    padding: 45px 5% 70px;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+
+/* =====================================================
+   VIDEO HEADER
+===================================================== */
+
+.videos-header {
+
+    text-align: center;
+
+    max-width: 900px;
+
+    margin: 0 auto 45px;
+
+    padding: 20px;
+
+}
+
+
+.sun-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,193,7,.15);
+
+    font-size: 40px;
+
+}
+
+
+.videos-header h1 {
+
+    margin: 0 0 15px;
+
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+}
+
+
+.videos-header p {
+
+    margin: auto;
+
+    max-width: 750px;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+}
+
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.video-section-title {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.video-section-title h2 {
+
+    color: white;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.video-section-title p {
+
+    font-size: 15px;
+
+}
+
+
+
+/* =====================================================
+   VIDEO GRID
+===================================================== */
+
+.videos-grid {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 30px;
+
+}
+
+
+
+/* =====================================================
+   VIDEO CARD
+===================================================== */
+
+.video-card {
+
+    background:
+        rgba(255,255,255,.97);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.13);
+
+    border:
+        1px solid rgba(139,46,0,.08);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+.video-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.20);
+
+}
+
+
+
+/* =====================================================
+   VIDEO THUMBNAIL
+===================================================== */
+
+.video-thumbnail-container {
+
+    width: 100%;
+
+    height: 220px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eeeeee,
+            #dddddd
+        );
+
+}
+
+
+.video-thumbnail-link {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    position: relative;
+
+    text-decoration: none;
+
+}
+
+
+.video-thumbnail {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: .35s;
+
+}
+
+
+.video-thumbnail-link:hover
+.video-thumbnail {
+
+    transform: scale(1.06);
+
+}
+
+
+
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.thumbnail-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(0,0,0,.12);
+
+    transition: .25s;
+
+}
+
+
+.video-thumbnail-link:hover
+.thumbnail-overlay {
+
+    background:
+        rgba(0,0,0,.22);
+
+}
+
+
+
+/* =====================================================
+   PLAY BUTTON
+===================================================== */
+
+.play-button {
+
+    width: 68px;
+
+    height: 68px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(139,46,0,.95);
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    padding-left: 4px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.35);
+
+    transition: .25s;
+
+}
+
+
+.video-thumbnail-link:hover
+.play-button {
+
+    transform:
+        scale(1.12);
+
+    background:
+        #b33b00;
+
+}
+
+
+
+/* =====================================================
+   YOUTUBE BADGE
+===================================================== */
+
+.youtube-badge {
+
+    position: absolute;
+
+    left: 12px;
+
+    bottom: 12px;
+
+    background: #ff0000;
+
+    color: white;
+
+    padding: 6px 11px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+
+/* =====================================================
+   VIDEO CONTENT
+===================================================== */
+
+.video-content {
+
+    padding: 22px;
+
+}
+
+
+.video-meta {
+
+    margin-bottom: 12px;
+
+}
+
+
+.video-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #fff1e8;
+
+    color: #8b2e00;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.video-content h3 {
+
+    margin: 0 0 10px;
+
+    color: #8b2e00;
+
+    font-size: 21px;
+
+    line-height: 1.4;
+
+}
+
+
+.video-description {
+
+    color: #666;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    margin: 0 0 18px;
+
+}
+
+
+
+/* =====================================================
+   WATCH BUTTON
+===================================================== */
+
+.watch-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    text-decoration: none;
+
+    background: #d32f2f;
+
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: .25s;
+
+}
+
+
+.watch-btn:hover {
+
+    background: #b71c1c;
+
+    color: white;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+
+/* =====================================================
+   EMPTY VIDEO
+===================================================== */
+
+.empty-video {
+
+    width: 100%;
+
+    max-width: 750px;
+
+    margin: 30px auto 70px;
+
+    padding: 60px 30px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.96);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.10);
+
+}
+
+
+.empty-video-icon {
+
+    font-size: 65px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.empty-video h3 {
+
+    color: #8b2e00;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.empty-video p {
+
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+}
+
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width:1100px) {
+
+    .gallery-grid,
+    .videos-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px) {
+
+    .gallery-section {
+
+        padding:
+            35px 4% 50px;
+
+    }
+
+
+    .gallery-grid,
+    .videos-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+    }
+
+
+    .gallery-card img {
+
+        height: 220px;
+
+    }
+
+
+    .videos-page {
+
+        padding:
+            30px 4% 50px;
+
+    }
+
+
+    .videos-header {
+
+        margin-bottom: 30px;
+
+        padding: 10px;
+
+    }
+
+
+    .videos-header h1 {
+
+        font-size: 32px;
+
+    }
+
+
+    .videos-header p {
+
+        font-size: 15px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .video-card {
+
+        border-radius: 18px;
+
+    }
+
+
+    .video-content {
+
+        padding: 18px;
+
+    }
+
+
+    .video-content h3 {
+
+        font-size: 19px;
+
+    }
+
+
+    .watch-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media(max-width:420px) {
+
+    .videos-header h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    .sun-icon {
+
+        width: 60px;
+
+        height: 60px;
+
+        font-size: 32px;
+
+    }
+
+
+    .video-content {
+
+        padding: 16px;
+
+    }
+
+}
+
+</style>
+
+
+
+
+<!-- =====================================================
+     BANNER
+===================================================== -->
+
+<section class="page-banner">
+
+    <div class="banner-overlay">
+
+        <h1>
+            📸 मंदिर गैलरी एवं वीडियो
+        </h1>
+
+        <p>
+            दर्शन • स्मृतियाँ • आस्था • आरती • धार्मिक कार्यक्रम
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY SECTION
+===================================================== -->
+
+<section class="gallery-section">
+
+    <h2>
+        📸 सूर्य मंदिर गुलाबझरी
+    </h2>
+
+    <p class="gallery-subtitle">
+        मंदिर परिसर, धार्मिक आयोजनों एवं विशेष अवसरों की
+        यादगार तस्वीरें
+    </p>
+
+
+    {% if gallery_items %}
+
+    <div class="gallery-grid">
+
+        {% for img in gallery_items %}
+
+        <div class="gallery-card">
+
+            <img
+                src="{{ img.image.url }}"
+                alt="{{ img.title|default:'सूर्य मंदिर गुलाबझरी' }}"
+                loading="lazy"
+            >
+
+            {% if img.title %}
+
+            <div class="gallery-card-content">
+
+                <h3>
+                    {{ img.title }}
+                </h3>
+
+                {% if img.description %}
+
+                <p>
+                    {{ img.description }}
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-gallery">
+
+        <div class="no-gallery-icon">
+            📸
+        </div>
+
+        <h3>
+            अभी कोई फोटो उपलब्ध नहीं है
+        </h3>
+
+        <p>
+            जल्द ही मंदिर की तस्वीरें यहाँ दिखाई जाएंगी।
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+
+<!-- =====================================================
+     DIVIDER
+===================================================== -->
+
+<div class="section-divider">
+    <span>☀️</span>
+</div>
+
+
+
+<!-- =====================================================
+     VIDEOS PAGE
+===================================================== -->
+
+<section class="videos-page">
+
+
+    <!-- HEADER -->
+
+    <div class="videos-header">
+
+        <div class="sun-icon">
+            ☀️
+        </div>
+
+        <h1>
+            मंदिर वीडियो
+        </h1>
+
+        <p>
+            सूर्य मंदिर गुलाबझरी से जुड़े
+            दर्शन, पूजा, आरती एवं धार्मिक
+            कार्यक्रमों के वीडियो यहाँ देखें।
+        </p>
+
+    </div>
+
+
+
+    {% if videos %}
+
+
+    <!-- SECTION TITLE -->
+
+    <div class="video-section-title">
+
+        <h2>
+            🎥 धार्मिक वीडियो
+        </h2>
+
+        <p>
+            मंदिर से जुड़े नवीनतम वीडियो देखें
+        </p>
+
+    </div>
+
+
+
+    <!-- VIDEO GRID -->
+
+    <div class="videos-grid">
+
+
+        {% for video in videos %}
+
+
+        <div class="video-card">
+
+
+            <!-- =================================================
+                 VIDEO THUMBNAIL
+            ================================================== -->
+
+            <div class="video-thumbnail-container">
+
+
+                {% if video.thumbnail %}
+
+                <a
+                    href="{{ video.youtube_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="video-thumbnail-link"
+                >
+
+                    <img
+                        src="{{ video.thumbnail.url }}"
+                        alt="{{ video.title }}"
+                        class="video-thumbnail"
+                        loading="lazy"
+                    >
+
+                    <div class="thumbnail-overlay">
+
+                        <div class="play-button">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <div class="youtube-badge">
+                        YouTube
+                    </div>
+
+                </a>
+
+
+                {% elif video.youtube_thumbnail %}
+
+                <a
+                    href="{{ video.youtube_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="video-thumbnail-link"
+                >
+
+                    <img
+                        src="{{ video.youtube_thumbnail }}"
+                        alt="{{ video.title }}"
+                        class="video-thumbnail"
+                        loading="lazy"
+                    >
+
+                    <div class="thumbnail-overlay">
+
+                        <div class="play-button">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <div class="youtube-badge">
+                        YouTube
+                    </div>
+
+                </a>
+
+
+                {% else %}
+
+                <a
+                    href="{{ video.youtube_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="video-thumbnail-link"
+                >
+
+                    <img
+                        src="https://img.youtube.com/vi/{{ video.youtube_url|cut:'https://www.youtube.com/watch?v=' }}/hqdefault.jpg"
+                        alt="{{ video.title }}"
+                        class="video-thumbnail"
+                        loading="lazy"
+                    >
+
+                    <div class="thumbnail-overlay">
+
+                        <div class="play-button">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <div class="youtube-badge">
+                        YouTube
+                    </div>
+
+                </a>
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 VIDEO CONTENT
+            ================================================== -->
+
+            <div class="video-content">
+
+
+                <div class="video-meta">
+
+                    <span class="video-label">
+                        ☀️ सूर्य मंदिर
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    {{ video.title }}
+                </h3>
+
+
+                {% if video.description %}
+
+                <p class="video-description">
+
+                    {{ video.description|truncatechars:120 }}
+
+                </p>
+
+                {% else %}
+
+                <p class="video-description">
+
+                    सूर्य मंदिर गुलाबझरी से
+                    संबंधित धार्मिक वीडियो।
+
+                </p>
+
+                {% endif %}
+
+
+
+                <!-- WATCH BUTTON -->
+
+                <a
+                    href="{{ video.youtube_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="watch-btn"
+                >
+
+                    ▶️ YouTube पर देखें
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =================================================
+         NO VIDEO
+    ================================================== -->
+
+    <div class="empty-video">
+
+        <div class="empty-video-icon">
+            🎥
+        </div>
+
+        <h3>
+            अभी कोई वीडियो उपलब्ध नहीं है
+        </h3>
+
+        <p>
+            मंदिर से संबंधित वीडियो
+            जल्द ही यहाँ उपलब्ध होंगे।
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+
+{% endblock contant %}
+
+{% include "includes/footer.html" %}

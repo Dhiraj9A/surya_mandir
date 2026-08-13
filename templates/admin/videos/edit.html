@@ -1,0 +1,239 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Video | Admin Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f5f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-wrapper {
+            padding: 30px;
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.07);
+        }
+
+        .page-title {
+            color: #8b0000;
+            font-weight: 700;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .current-thumbnail {
+            width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+
+    <!-- Back -->
+
+    <div class="mb-4">
+
+        <a href="{% url 'admin_videos' %}"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Videos
+
+        </a>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="form-card">
+
+        <h3 class="page-title mb-4">
+
+            <i class="bi bi-pencil-square"></i>
+            Edit Video
+
+        </h3>
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- Title -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Video Title *
+                </label>
+
+                <input type="text"
+                       name="title"
+                       class="form-control"
+                       value="{{ video.title }}"
+                       required>
+
+            </div>
+
+
+            <!-- URL -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    YouTube Video URL *
+                </label>
+
+                <input type="url"
+                       name="youtube_url"
+                       class="form-control"
+                       value="{{ video.youtube_url }}"
+                       required>
+
+            </div>
+
+
+            <!-- Current Thumbnail -->
+
+            {% if video.thumbnail %}
+
+            <div class="mb-3">
+
+                <label class="form-label d-block">
+                    Current Thumbnail
+                </label>
+
+                <img src="{{ video.thumbnail.url }}"
+                     class="current-thumbnail">
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- New Thumbnail -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Change Thumbnail
+                </label>
+
+                <input type="file"
+                       name="thumbnail"
+                       class="form-control"
+                       accept="image/*">
+
+                <small class="text-muted">
+                    अगर thumbnail नहीं बदलना है तो खाली छोड़ दें।
+                </small>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea name="description"
+                          class="form-control"
+                          rows="5">{{ video.description }}</textarea>
+
+            </div>
+
+
+            <!-- Status -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Status
+                </label>
+
+                <select name="status"
+                        class="form-select">
+
+                    <option value="1"
+                        {% if video.status %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="0"
+                        {% if not video.status %}selected{% endif %}>
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-check-lg"></i>
+                Update Video
+
+            </button>
+
+
+            <a href="{% url 'admin_videos' %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,114 @@
+{% load static %} 
+
+<!-- ==========================
+        NAVBAR
+=========================== -->
+
+<header class="navbar">
+
+
+    <!-- LOGO -->
+
+    <div class="nav-logo">
+
+        <img
+            src="{% static 'images/sun.png' %}"
+            alt="सूर्य मंदिर">
+
+        <span>
+            सूर्य मंदिर
+        </span>
+
+    </div>
+
+
+
+    <!-- MOBILE MENU BUTTON -->
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Menu">
+
+        ☰
+
+    </button>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav id="mainNav">
+
+        <ul>
+
+            <li>
+                <a class="active" href="{% url "home" %}">
+                    होम
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "about_us" %}">
+                    परिचय
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "history" %}">
+                    इतिहास
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "surya_dev" %}">
+                    सूर्य देव
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "gallery" %}">
+                    गैलरी 
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "pooja" %}">
+                    पूजा एवं आरती
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "festivals" %}">
+                    त्योहार
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "news" %}">
+                    समाचार
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "donation" %}">
+                    दान
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url "contact" %}">
+                    संपर्क
+                </a>
+            </li>
+            <li>
+                <a href="{% url "login" %}">
+                    लॉग इन
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>

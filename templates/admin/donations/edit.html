@@ -1,0 +1,909 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Update Donation | Surya Mandir Gulabjhari</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fff3dc;
+            font-family: Arial, sans-serif;
+            color: #6f2d05;
+        }
+
+
+        /* =====================================================
+           TOP NAVIGATION
+        ===================================================== */
+
+        .top-navigation {
+
+            width: 100%;
+            min-height: 98px;
+
+            background: #963500;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 80px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,.15);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+        }
+
+
+        .brand-icon {
+
+            font-size: 32px;
+
+        }
+
+
+        .brand-title {
+
+            color: #ffcf35;
+
+            font-size: 31px;
+
+            font-weight: 700;
+
+        }
+
+
+        .dashboard-button {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            background: #ff970d;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 14px 28px;
+
+            border-radius: 35px;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            transition: .2s;
+
+        }
+
+
+        .dashboard-button:hover {
+
+            background: #ffad35;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-wrapper {
+
+            padding: 45px 55px;
+
+            min-height: calc(100vh - 98px);
+
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .page-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 17px;
+
+        }
+
+
+        .page-heading-icon {
+
+            font-size: 38px;
+
+        }
+
+
+        .page-title {
+
+            margin: 0;
+
+            font-size: 36px;
+
+            font-weight: 700;
+
+            color: #8d3408;
+
+        }
+
+
+        .page-subtitle {
+
+            margin-top: 7px;
+
+            color: #936d56;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =====================================================
+           FORM CARD
+        ===================================================== */
+
+        .form-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 32px;
+
+            box-shadow: 0 8px 30px rgba(117,58,12,.12);
+
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-label {
+
+            font-weight: 700;
+
+            font-size: 14px;
+
+            color: #7c2f06;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .form-control,
+        .form-select {
+
+            min-height: 46px;
+
+            border-radius: 9px;
+
+            border: 1px solid #e4d5c5;
+
+            color: #5f4030;
+
+            background: #fff;
+
+        }
+
+
+        .form-control:focus,
+        .form-select:focus {
+
+            border-color: #c66b28;
+
+            box-shadow: 0 0 0 3px rgba(198,107,40,.10);
+
+        }
+
+
+        textarea.form-control {
+
+            min-height: 120px;
+
+            resize: vertical;
+
+        }
+
+
+        .readonly-field {
+
+            background: #f8f5f1;
+
+            color: #8b7a6e;
+
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .button-area {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 30px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #eee4d9;
+
+        }
+
+
+        .back-btn {
+
+            background: #f3eee8;
+
+            color: #6f2d05;
+
+            border: none;
+
+            border-radius: 9px;
+
+            padding: 11px 22px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #e8ddd1;
+
+            color: #6f2d05;
+
+        }
+
+
+        .save-btn {
+
+            background: #963500;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            padding: 11px 22px;
+
+            font-weight: 600;
+
+            transition: .2s;
+
+        }
+
+
+        .save-btn:hover {
+
+            background: #7d2d00;
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .form-section-title {
+
+            color: #8d3408;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
+            padding-bottom: 10px;
+
+            border-bottom: 1px solid #f0e4d7;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 768px) {
+
+            .top-navigation {
+
+                min-height: auto;
+
+                padding: 15px 18px;
+
+                gap: 15px;
+
+            }
+
+
+            .brand {
+
+                gap: 8px;
+
+            }
+
+
+            .brand-icon {
+
+                font-size: 24px;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 18px;
+
+            }
+
+
+            .dashboard-button {
+
+                padding: 10px 15px;
+
+                font-size: 14px;
+
+            }
+
+
+            .page-wrapper {
+
+                padding: 25px 15px;
+
+            }
+
+
+            .page-title {
+
+                font-size: 28px;
+
+            }
+
+
+            .page-heading-icon {
+
+                font-size: 30px;
+
+            }
+
+
+            .form-card {
+
+                padding: 20px;
+
+            }
+
+
+            .button-area {
+
+                flex-direction: column;
+
+            }
+
+
+            .back-btn,
+            .save-btn {
+
+                width: 100%;
+
+                text-align: center;
+
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+            .top-navigation {
+
+                align-items: flex-start;
+
+            }
+
+
+            .dashboard-button {
+
+                white-space: nowrap;
+
+            }
+
+
+            .brand-title {
+
+                font-size: 16px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+<header class="top-navigation">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛕
+        </div>
+
+        <div class="brand-title">
+            Surya Mandir Gulabjhari
+        </div>
+
+    </div>
+
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="dashboard-button"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Dashboard
+
+    </a>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<main class="page-wrapper">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div class="page-heading">
+
+            <div class="page-heading-icon">
+                💰
+            </div>
+
+            <div>
+
+                <h1 class="page-title">
+                    Update Donation
+                </h1>
+
+                <div class="page-subtitle">
+                    Update and manage temple donation record
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FORM CARD
+    ================================================== -->
+
+    <div class="form-card">
+
+
+        <form
+            method="POST"
+            action="{% url 'donation_update' donation.id %}"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- DONOR INFORMATION -->
+
+            <div class="form-section-title">
+
+                <i class="fa-solid fa-user"></i>
+
+                Donor Information
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- DONOR NAME -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Donor Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="donor_name"
+                        class="form-control"
+                        value="{{ donation.donor_name }}"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        class="form-control"
+                        value="{{ donation.phone }}"
+                    >
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ donation.email }}"
+                    >
+
+                </div>
+
+                <!-- ADDRESS -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        name="address"
+                        class="form-control"
+                        value="{{ donation.address }}"
+                    >
+
+                </div>
+
+
+            </div>
+
+            <!-- =================================================
+                 DONATION INFORMATION
+            ================================================== -->
+
+            <div class="form-section-title mt-5">
+
+                <i class="fa-solid fa-hand-holding-heart"></i>
+
+                Donation Information
+
+            </div>
+
+            <div class="row g-4">
+
+
+                <!-- AMOUNT -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Amount
+                    </label>
+
+                    <div class="input-group">
+
+                        <span
+                            class="input-group-text"
+                            style="
+                                background:#fff3dc;
+                                color:#8d3408;
+                                border-color:#e4d5c5;
+                            "
+                        >
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            value="{{ donation.amount }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT MODE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Payment Mode
+                    </label>
+
+                    <select
+                        name="payment_mode"
+                        class="form-select"
+                    >
+
+                        <option
+                            value="cash"
+                            {% if donation.payment_mode == "cash" %}
+                                selected
+                            {% endif %}
+                        >
+                            Cash
+                        </option>
+
+
+                        <option
+                            value="upi"
+                            {% if donation.payment_mode == "upi" %}
+                                selected
+                            {% endif %}
+                        >
+                            UPI
+                        </option>
+
+
+                        <option
+                            value="bank"
+                            {% if donation.payment_mode == "bank" %}
+                                selected
+                            {% endif %}
+                        >
+                            Bank Transfer
+                        </option>
+
+
+                        <option
+                            value="online"
+                            {% if donation.payment_mode == "online" %}
+                                selected
+                            {% endif %}
+                        >
+                            Online
+                        </option>
+
+
+                        <option
+                            value="other"
+                            {% if donation.payment_mode == "other" %}
+                                selected
+                            {% endif %}
+                        >
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- TRANSACTION ID -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Transaction ID
+                    </label>
+
+                    <input
+                        type="text"
+                        name="transaction_id"
+                        class="form-control"
+                        value="{{ donation.transaction_id }}"
+                    >
+
+                </div>
+
+                <!-- STATUS -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Status
+                    </label>
+
+                    <select
+                        name="status"
+                        class="form-select"
+                    >
+
+                        <option
+                            value="completed"
+                            {% if donation.status == "completed" %}
+                                selected
+                            {% endif %}
+                        >
+                            Completed
+                        </option>
+
+
+                        <option
+                            value="pending"
+                            {% if donation.status == "pending" %}
+                                selected
+                            {% endif %}
+                        >
+                            Pending
+                        </option>
+
+                        <option
+                            value="cancelled"
+                            {% if donation.status == "cancelled" %}
+                                selected
+                            {% endif %}
+                        >
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- DONATION DATE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Donation Date
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control readonly-field"
+                        value="{{ donation.donation_date|date:'d M Y, h:i A' }}"
+                        readonly
+                    >
+
+                </div>
+
+
+            </div>
+            <!-- =================================================
+                 MESSAGE
+            ================================================== -->
+
+            <div class="form-section-title mt-5">
+
+                <i class="fa-solid fa-message"></i>
+
+                Additional Information
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Message
+                    </label>
+
+                    <textarea
+                        name="message"
+                        class="form-control"
+                        placeholder="Enter donor message..."
+                    >{{ donation.message }}</textarea>
+
+                </div>
+
+
+            </div>
+
+            <!-- =================================================
+                 BUTTONS
+            ================================================== -->
+            <div class="button-area">
+                <a href="{% url 'donation_list' %}" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>Back to Donations</a>
+                <button type="submit" class="save-btn">
+                 <i class="fa-solid fa-floppy-disk"></i>Update Donation
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

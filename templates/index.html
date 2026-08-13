@@ -1,0 +1,145 @@
+
+{% load static %} 
+{% include 'base.html' %} 
+
+{% block contant %}
+
+<!-- ==========================
+        HERO / OVERLAY
+=========================== -->
+
+<div class="overlay">
+
+
+    <main class="container">
+
+
+        <!-- CENTER LOGO -->
+
+        <div class="logo">
+
+            <img
+                src="{% static 'images/sun.png' %}"
+                alt="सूर्य मंदिर">
+
+        </div>
+
+
+
+        <!-- LEFT CONTENT -->
+
+        <section class="left">
+
+            <h1>
+                सूर्य मंदिर
+            </h1>
+
+            <h3>
+                गुलाबझरी
+            </h3>
+
+            <p>
+                जिला - पलामू, झारखंड
+            </p>
+
+            <span>
+                आस्था, सेवा और संस्कार का पावन संगम
+            </span>
+
+        </section>
+
+
+
+        <!-- RIGHT CONTENT -->
+
+        <section class="right">
+
+            <h4>
+                आपका हार्दिक
+            </h4>
+
+            <h1>
+                स्वागत है
+            </h1>
+
+            <button id="visitBtn">
+                🙏 जय सूर्य देव
+            </button>
+
+        </section>
+
+
+    </main>
+
+
+
+
+    <!-- ==========================
+            BOTTOM CARDS
+    =========================== -->
+
+    <section class="bottom">
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                ☀️
+            </div>
+
+            <p>
+                सूर्य देव की पावन आराधना
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                🛕
+            </div>
+
+            <p>
+                प्राचीन आस्था भव्य मंदिर
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                🙏
+            </div>
+
+            <p>
+                शांति, विश्वास एवं समृद्धि
+            </p>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-icon">
+                📍
+            </div>
+
+            <p>
+                गुलाबझरी, पलामू, झारखंड
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+{% endblock contant %}
+{% include "includes/footer.html" %}

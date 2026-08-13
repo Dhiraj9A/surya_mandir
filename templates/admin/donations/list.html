@@ -1,0 +1,1117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donation Management | Surya Mandir Gulabjhari</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+            background: #fff3dc;
+            font-family: Arial, sans-serif;
+            color: #6f2d05;
+        }
+
+
+        /* =====================================================
+           TOP NAVIGATION
+        ===================================================== */
+
+        .top-navigation {
+
+            background: #8b2e00;
+
+            min-height: 75px;
+
+            padding: 12px 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            color: white;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, .20);
+
+        }
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+        }
+
+
+        .brand-icon {
+
+            font-size: 34px;
+
+            line-height: 1;
+        }
+
+
+        .brand-title {
+
+            color: #ffcf35;
+
+            font-size: 32px;
+
+            font-weight: 700;
+
+            letter-spacing: .2px;
+        }
+
+
+        /* =====================================================
+           DASHBOARD BUTTON
+        ===================================================== */
+
+        .dashboard-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            background: #ff970d;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            padding: 14px 30px;
+
+            border-radius: 35px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        /*
+           NO HOVER EFFECT
+           Screenshot जैसा static button
+        */
+
+        .dashboard-button:hover {
+
+            background: #ff970d;
+
+            color: #ffffff;
+
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page-wrapper {
+
+            padding: 45px 70px;
+
+            min-height: calc(100vh - 114px);
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-title {
+
+            font-size: 36px;
+
+            font-weight: 700;
+
+            color: #8d3408;
+
+            margin: 0;
+        }
+
+
+        .page-title i {
+
+            margin-right: 12px;
+
+            color: #8d3408;
+        }
+
+
+        .page-subtitle {
+
+            color: #936d56;
+
+            margin-top: 7px;
+
+            margin-bottom: 30px;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           ADD DONATION BUTTON
+        ===================================================== */
+
+        .add-btn {
+
+            background: #963500;
+
+            color: white;
+
+            border: none;
+
+            padding: 13px 22px;
+
+            border-radius: 28px;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        .add-btn:hover {
+
+            background: #963500;
+
+            color: white;
+
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           STAT CARDS
+        ===================================================== */
+
+        .stat-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 7px 25px rgba(117, 58, 12, .10);
+
+            height: 100%;
+        }
+
+
+        .stat-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            border-radius: 14px;
+
+            background: #fff0d0;
+
+            color: #a34308;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+        }
+
+
+        .stat-number {
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+            color: #7c2f06;
+
+            margin-top: 12px;
+        }
+
+
+        .stat-label {
+
+            color: #8c796c;
+
+            font-size: 14px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+
+            margin-top: 30px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 30px rgba(117, 58, 12, .12);
+
+            padding: 25px;
+        }
+
+
+        .table-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+            gap: 15px;
+        }
+
+
+        .table-title {
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #8d3408;
+        }
+
+
+        .search-box {
+
+            width: 280px;
+
+            height: 43px;
+
+            border: 1px solid #e4d5c5;
+
+            border-radius: 23px;
+
+            padding: 0 18px;
+
+            outline: none;
+        }
+
+
+        .search-box:focus {
+
+            border-color: #c66b28;
+
+            box-shadow:
+                0 0 0 3px rgba(198, 107, 40, .10);
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table {
+
+            margin-bottom: 0;
+        }
+
+
+        .table thead {
+
+            background: #fff0d5;
+        }
+
+
+        .table thead th {
+
+            padding: 17px 15px;
+
+            color: #913708;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            border-bottom: none;
+
+            white-space: nowrap;
+        }
+
+
+        .table tbody td {
+
+            padding: 18px 15px;
+
+            vertical-align: middle;
+
+            border-bottom: 1px solid #f0ece8;
+
+            font-size: 14px;
+        }
+
+
+        .table tbody tr:hover {
+
+            background: #fffaf4;
+        }
+
+
+        /* =====================================================
+           DONOR
+        ===================================================== */
+
+        .donor-name {
+
+            font-weight: 700;
+
+            color: #7c2f06;
+
+            font-size: 15px;
+        }
+
+
+        .amount {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #218838;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 7px 12px;
+
+            border-radius: 18px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        .status-completed {
+
+            background: #e6f7eb;
+
+            color: #20853c;
+        }
+
+
+        .status-pending {
+
+            background: #fff0d0;
+
+            color: #a15d00;
+        }
+
+
+        .status-cancelled {
+
+            background: #ffe6e6;
+
+            color: #c62828;
+        }
+
+
+        /* =====================================================
+           ACTION BUTTON
+        ===================================================== */
+
+        .action-btn {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 9px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            margin-right: 5px;
+        }
+
+
+        .edit-btn {
+
+            background: #e7f1ff;
+
+            color: #0d6efd;
+        }
+
+
+        .delete-btn {
+
+            background: #fdeaea;
+
+            color: #dc3545;
+        }
+
+
+        .edit-btn:hover {
+
+            background: #e7f1ff;
+
+            color: #0d6efd;
+        }
+
+
+        .delete-btn:hover {
+
+            background: #fdeaea;
+
+            color: #dc3545;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 768px) {
+
+            .top-navigation {
+
+                height: auto;
+
+                min-height: 90px;
+
+                padding: 15px 20px;
+
+                gap: 15px;
+            }
+
+
+            .brand {
+
+                gap: 8px;
+            }
+
+
+            .brand-icon {
+
+                font-size: 25px;
+            }
+
+
+            .brand-title {
+
+                font-size: 19px;
+            }
+
+
+            .dashboard-button {
+
+                padding: 10px 16px;
+
+                font-size: 14px;
+            }
+
+
+            .page-wrapper {
+
+                padding: 25px 15px;
+            }
+
+
+            .page-title {
+
+                font-size: 28px;
+            }
+
+
+            .table-header {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .search-box {
+
+                width: 100%;
+            }
+
+
+            .add-btn {
+
+                padding: 10px 15px;
+
+                font-size: 14px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+    <header class="top-navigation">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛕
+            </div>
+
+            <div class="brand-title">
+                Surya Mandir Gulabjhari
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <a href="{% url 'dashboard' %}" class="dashboard-button">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+    <div class="page-wrapper">
+
+
+        <!-- HEADER -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h1 class="page-title">
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    Donation Management
+
+                </h1>
+
+                <div class="page-subtitle">
+
+                    Manage all temple donations
+
+                </div>
+
+            </div>
+
+
+            <a href="{% url 'donation_add' %}" class="add-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Donation
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+        <div class="row g-4">
+
+
+            <!-- TOTAL -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    </div>
+
+                    <div class="stat-number">
+
+                        {{ total_donations }}
+
+                    </div>
+
+                    <div class="stat-label">
+
+                        Total Donations
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- COMPLETED -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div class="stat-number">
+
+                        {{ completed_donations }}
+
+                    </div>
+
+                    <div class="stat-label">
+
+                        Completed
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PENDING -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <div class="stat-number">
+
+                        {{ pending_donations }}
+
+                    </div>
+
+                    <div class="stat-label">
+
+                        Pending
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AMOUNT -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <div class="stat-number">
+
+                        ₹{{ completed_amount }}
+
+                    </div>
+
+                    <div class="stat-label">
+
+                        Completed Amount
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+         DONATION TABLE
+    ================================================== -->
+
+        <div class="table-card">
+
+
+            <div class="table-header">
+
+
+                <div class="table-title">
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                    All Donations
+
+                </div>
+
+
+                <input type="text" id="searchDonation" class="search-box" placeholder="Search donation...">
+
+
+            </div>
+
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-hover" id="donationTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Donor</th>
+
+                            <th>Phone</th>
+
+                            <th>Amount</th>
+
+                            <th>Payment</th>
+
+                            <th>Transaction ID</th>
+
+                            <th>Date</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for donation in donations %}
+
+
+                        <tr>
+
+
+                            <!-- DONOR -->
+
+                            <td>
+
+                                <div class="donor-name">
+
+                                    {{ donation.donor_name }}
+
+                                </div>
+
+                                {% if donation.email %}
+
+                                <small class="text-muted">
+
+                                    {{ donation.email }}
+
+                                </small>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- PHONE -->
+
+                            <td>
+
+                                {{ donation.phone|default:"-" }}
+
+                            </td>
+
+
+                            <!-- AMOUNT -->
+
+                            <td>
+
+                                <span class="amount">
+
+                                    ₹{{ donation.amount }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- PAYMENT -->
+
+                            <td>
+
+                                {{ donation.get_payment_mode_display }}
+
+                            </td>
+
+
+                            <!-- TRANSACTION -->
+
+                            <td>
+
+                                {{ donation.transaction_id|default:"-" }}
+
+                            </td>
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                {{ donation.donation_date|date:"d M Y" }}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+
+                                {% if donation.status == "completed" %}
+
+                                <span class="status-badge status-completed">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Completed
+
+                                </span>
+
+
+                                {% elif donation.status == "pending" %}
+
+                                <span class="status-badge status-pending">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    Pending
+
+                                </span>
+
+
+                                {% else %}
+
+                                <span class="status-badge status-cancelled">
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                    Cancelled
+
+                                </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+
+                                <a href="{% url 'donation_update' donation.id %}" class="action-btn edit-btn"
+                                    title="Update">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                </a>
+
+
+                                <a href="{% url 'donation_delete' donation.id %}" class="action-btn delete-btn"
+                                    title="Delete">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </a>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% empty %}
+
+
+                        <tr>
+
+                            <td colspan="8" class="text-center py-5 text-muted">
+
+                                <i class="fa-solid fa-hand-holding-heart" style="font-size:40px;color:#ccc;"></i>
+
+                                <div class="mt-3">
+
+                                    No donations found.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+     SEARCH
+===================================================== -->
+
+    <script>
+
+        document
+            .getElementById("searchDonation")
+            .addEventListener("keyup", function () {
+
+                let value =
+                    this.value.toLowerCase();
+
+                document
+                    .querySelectorAll("#donationTable tbody tr")
+                    .forEach(function (row) {
+
+                        row.style.display =
+                            row.innerText
+                                .toLowerCase()
+                                .includes(value)
+                                ? ""
+                                : "none";
+
+                    });
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
